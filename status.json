@@ -33,5 +33,12 @@
   "pivot": "634.88",
   "updated": "Thu Nov 26 20:05 ET",
   "top": "long 640.40-640.90"
+ },
+ "SPY": {
+  "date": "2026-12-10",
+  "bias": "-1",
+  "pivot": "722.9",
+  "updated": "Wed Dec 09 22:30 ET",
+  "top": "long 714.8-715.4"
  }
 }
