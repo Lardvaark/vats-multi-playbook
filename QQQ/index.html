@@ -1,4 +1,4 @@
-<title>QQQ Nov 27 Playbook</title>
+<title>QQQ Dec 10 Playbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,24 +92,25 @@ h2 { font-family: var(--display); font-weight: 700; font-size: 24px; letter-spac
 .rules ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13.5px; }
 .rules b { font-family: var(--mono); font-weight: 600; font-size: 12.5px; }
 footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
+footer a { color: var(--info); }
 </style>
 
 <div class="wrap">
   <header>
-    <span class="runtime">Built Thu Nov 26, 2026, 8:05 PM ET · data files written 8:04–8:05 PM ET</span>
-    <div class="eyebrow">QQQ · Fri Nov 27, 2026 (half day, 13:00 ET close) · from the app's strings: TanukiTrade (single gamma source) and the 30-minute RTH profile · checked against Dalton</div>
-    <h1>QQQ Nov 27 Playbook: <span class="up">buy acceptance above 640, hold 634.88</span></h1>
-    <p class="thesis">Wednesday was a trend day up: it opened with a gap below Tuesday's range, built value low (POC 614.30) through E, then extended up in every period from F to M, rallying 27 points off 607.74. It closed at 633.95, in the upper third and above value. That low sits within 1.5 points of last Friday's 606.26, so there's a double bottom with a buying tail. The overnight data (Wed 19:30, stale) traded entirely above Wednesday's range at 631.07–637.63 with balanced inventory. Price sits back inside Tuesday's value (634.10–639.70). The Tanuki snapshot shows spot 636.62 below P1 640 in <b>NEG_EXTENSION</b>, net GEX −$44.7M. Dealers are short gamma here, so moves tend to extend. <b>Bullish above the 634.88 pivot (Wednesday's high, Tanuki P3 635, Tuesday's VAL 634.10). Two 30-minute closes below 629.00, Wednesday's late M-period low, mean change is under way. The bull case is off after two 30-minute closes below 627.70, Wednesday's VAH.</b> The key decision is 640, a five-label Tanuki stack on Tuesday's VAH. Acceptance above it targets 643.46, max pain 644 and HVL 647. Fade it only on a clear rejection.</p>
+    <span class="runtime">Built Wed Dec 9, 10:35 PM ET · from the 10:35 PM data run</span>
+    <div class="eyebrow">QQQ · Thu Dec 10, 2026 · from the app's strings: TanukiTrade (single gamma source) and the 30-minute RTH profile · checked against Dalton</div>
+    <h1>QQQ Dec 10 Playbook: <span class="up">buy holds above 645 HVL</span></h1>
+    <p class="thesis">Wednesday was a neutral-to-lower variation day that finished strong. It opened inside Tuesday's value, set the high 655.39 in B, then extended lower in J through L to 641.40 and left a 1.8-point buying tail. The M period rallied more than 10 points to close at 653.84, in the upper third and above value. Value has overlapped higher for two days (Dec 7 642–645.2, Dec 8 646.2–650.2, Dec 9 647–653.8) inside a 641–655 balance area. The evening session is already wide: 658.23 to 640.38 (128% of Wednesday's range), balanced inventory, last 647 at Wednesday's VAL, with 67% of overnight TPOs below settle. Tanuki's 650 strike stacks C1, cT, Ab1, D+, COI and max pain, so 650 acts as a magnet. <b>Bullish above the 645 pivot, where HVL, P4 and Dec 7 VAH stack. Two 30-minute closes below 643.31, Wednesday's late M-period low, mean change is under way: cut long size. The bull case is off after two 30-minute closes below 641.40, Wednesday's low.</b></p>
     <div class="chips">
-      <div class="chip"><span>Settle</span><b>633.95</b><span>Wed</span></div>
-      <div class="chip"><span>Tanuki spot</span><b>636.62</b></div>
-      <div class="chip pivot"><span>Pivot</span><b>634.88</b></div>
-      <div class="chip pivot"><span>Change</span><b>629.00</b></div>
-      <div class="chip short"><span>Invalidation</span><b>627.70</b></div>
-      <div class="chip gamma"><span>HVL</span><b>647.00</b></div>
-      <div class="chip gamma"><span>Max pain</span><b>644.00</b></div>
-      <div class="chip"><span>Smart range</span><b>621.95–650.47</b></div>
-      <div class="chip"><span>ON</span><b>631.07–637.63</b><span>stale</span></div>
+      <div class="chip"><span>ON last</span><b>647.00</b><span>22:30</span></div>
+      <div class="chip"><span>Settle</span><b>653.84</b></div>
+      <div class="chip pivot"><span>Pivot</span><b>645.00</b></div>
+      <div class="chip pivot"><span>Change</span><b>643.31</b></div>
+      <div class="chip short"><span>Invalidation</span><b>641.40</b></div>
+      <div class="chip gamma"><span>TK HVL</span><b>645.00</b></div>
+      <div class="chip gamma"><span>Max pain</span><b>650.00</b></div>
+      <div class="chip long"><span>Support</span><b>645–646.5 · 641.4</b></div>
+      <div class="chip"><span>TK range</span><b>638.10–665.82</b></div>
     </div>
   </header>
 
@@ -117,15 +118,16 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
     <section class="panel" aria-labelledby="ladder-h">
       <div>
         <h2 id="ladder-h">Level ladder</h2>
-        <p class="sub">To scale, 605–652. Thicker lines mark levels where a Tanuki stack and a profile reference agree.</p>
+        <p class="sub">To scale, 635–667. Thicker lines mark levels where Tanuki and the profile agree.</p>
       </div>
       <div class="ladder-scroll">
-        <svg id="ladder" viewBox="0 0 680 916" role="img" aria-label="QQQ price ladder from 605 to 652 showing Tanuki net GEX sizes, setup zones, no-trade zones, the 634.88 pivot, the 629 change line, the 627.70 invalidation and spot 636.62"></svg>
+        <svg id="ladder" viewBox="0 0 680 900" role="img" aria-label="QQQ price ladder from 635 to 667 showing Tanuki net GEX strikes, setup zones, no-trade zones, the 645 pivot, the 643.31 change line, the 641.40 invalidation and the overnight last price 647"></svg>
       </div>
       <div class="legend">
         <span><i style="background:color-mix(in srgb, var(--short) 40%, transparent); border:1px solid var(--short)"></i>Short zone</span>
         <span><i style="background:color-mix(in srgb, var(--long) 40%, transparent); border:1px solid var(--long)"></i>Long zone</span>
-        <span><i style="background:var(--gamma)"></i>Tanuki |net GEX| (length = size)</span>
+        <span><i style="background:var(--gamma)"></i>Tanuki +GEX strike (length = size)</span>
+        <span><i style="background:var(--short)"></i>Tanuki −GEX strike</span>
         <span><i style="background:repeating-linear-gradient(135deg, var(--line-strong) 0 2px, transparent 2px 6px)"></i>No-trade</span>
         <span><i style="background:var(--pivot); height:3px"></i>Pivot / change / invalidation</span>
       </div>
@@ -135,37 +137,37 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
       <section class="panel" aria-labelledby="flow-h">
         <div>
           <h2 id="flow-h">At 9:30, where does it open?</h2>
-          <p class="sub">Scenarios update on 30-minute closes. It's a half day, so only periods A–G (9:30–13:00) trade and the IB is a third of the session. The overnight read is from Wed 19:30. Check the Thanksgiving Globex before the open.</p>
+          <p class="sub">Scenarios update on 30-minute period closes. The overnight is still in progress (22:30, 13 bars), so recheck ONH/ONL and inventory before the open.</p>
         </div>
         <div class="flow">
           <div class="open-node">9:30 ET open</div>
           <div class="branches">
             <div class="br" style="--c: var(--short)">
-              <div class="when">below 607.74 (Wed low)</div>
-              <div class="name">A · Below range</div>
-              <p>That needs a 4.5% drop overnight, so it isn't expected. Stand aside. Below HVL there are no longs on the first touch.</p>
-              <div class="live">live: none</div>
+              <div class="when">below 641.40 (Wed low)</div>
+              <div class="name">A · Below the range</div>
+              <p>The bull case is off, and below HVL 645 moves extend. Short a 5-minute close below 640.38 (ON low) toward 638.10 and P1 637. No support longs on the first touch.</p>
+              <div class="live">live: B 640.38 break short, B 641.40 failed-break long (after a reclaim)</div>
             </div>
             <div class="br" style="--c: var(--info)">
-              <div class="when">607.74 – 627.70 (Wed value)</div>
-              <div class="name">C · Inside value</div>
-              <p>If it opens here, the bull case is already off. Sell bounces into 627.70, targeting 621.95 (RNG low) and 614.30 (Wed POC).</p>
-              <div class="live">live: B (630 break short, follow-through)</div>
+              <div class="when">641.40 – 653.80 (likely: about 647)</div>
+              <div class="name">C · Inside the range</div>
+              <p>Positive gamma above 645, so fades work. Buy the 645–645.7 HVL hold toward 648.40 and 650. Buy acceptance over 650. Sell the 655 tail. Skip 648.60–649.80 and 651.40–653.20.</p>
+              <div class="live">live: A+ 645 long, A 650 acceptance, B 655 short</div>
             </div>
             <div class="br" style="--c: var(--long)">
-              <div class="when">above 627.70 (likely: about 636.6)</div>
+              <div class="when">above 653.80 (Wed VAH)</div>
               <div class="name">X · Above VAH</div>
-              <p>Price is above all of Wednesday's range and back in Tuesday's value. Buy acceptance above 640 rather than a first touch. A failed break of 634.88 is the dip-buy. Skip 635.60–639.40.</p>
-              <div class="live">live: A+, A, A, B, B</div>
+              <p>Value is moving higher. Hold longs toward 655.39 and 658.23 (ON high). Short only a clear rejection at 655.40.</p>
+              <div class="live">live: A 650 acceptance (runner), B 655 short</div>
             </div>
           </div>
           <div class="followon">
             <span class="k" style="color:var(--long)">A → B</span>
-            <p>Two 30-minute closes back above 607.74: failed break, rotate to 614.30. <span class="tag" style="--c: var(--long)">C</span></p>
+            <p>Failed break: two 30-minute closes back above 641.40. Long the reclaim toward 643.31 and 645 HVL. <span class="tag" style="--c: var(--long)">B</span></p>
             <span class="k" style="color:var(--pivot)">Any → change</span>
-            <p>Two 30-minute closes below 629.00, Wednesday's M-period low: change is under way. Cut longs to half size, and the 630 break short becomes active toward 625.</p>
+            <p>Two 30-minute closes below 643.31, Wednesday's M-period low: change under way. Longs at half size. HVL 645 is lost, so moves can extend.</p>
             <span class="k" style="color:var(--pivot)">Any → off</span>
-            <p>Two 30-minute closes below 627.70: the bull case is off and price is back in Wednesday's value. Targets are 621.95 (RNG low) and 614.30 (POC).</p>
+            <p>Two 30-minute closes below 641.40: the bull case is off. Back below Wednesday's buying tail; target 640.38, then 638.10 (RNG low) and 637 (P1).</p>
           </div>
         </div>
       </section>
@@ -173,47 +175,47 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
       <section class="panel" aria-labelledby="setups-h">
         <div>
           <h2 id="setups-h">Setups</h2>
-          <p class="sub">Graded by Tanuki stack × profile reference. Tanuki is one source and the profile is the second. R = reward ÷ risk from the zone's middle. Every stop sits beyond the zone and at least 1.30 from its middle.</p>
+          <p class="sub">A+ needs a heavy Tanuki stack plus a profile reference within two TPO rows (0.2). R = reward ÷ risk from the zone's middle. Every stop sits beyond the zone and at least 1.3 from its middle.</p>
         </div>
         <div class="setups">
           <div class="setup" style="--c: var(--long)">
             <div class="grade">A+<small>LONG</small></div>
             <div>
-              <h3>640 break-and-go</h3>
-              <p class="why">Tanuki CF5 at 640 (P1 −100, pT, Ab1, D−, CV) on Tuesday's VAH 639.70, with last Friday's VAH 641 just above. Spot is in NEG_EXTENSION, so breaks run. Buy a 5-minute close above 640.40. Don't buy the retest as first-touch support, because it's below HVL.</p>
-              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>640.40–640.90</b><b>639.30</b><b>643.46 · 644.00 · 647.00</b><b>2.1 / 2.5 / 4.7</b></div>
-            </div>
-          </div>
-          <div class="setup" style="--c: var(--short)">
-            <div class="grade">A<small>SHORT</small></div>
-            <div>
-              <h3>640 stack rejection</h3>
-              <p class="why">Same confluence as above, but it fades against the bias in negative gamma, so it drops one grade. Only take it after a probe above 640 fails and a 5-minute close comes back under 639.70.</p>
-              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>639.70–640.40</b><b>641.40</b><b>637.90 · 635.00</b><b>1.6 / 3.7</b></div>
-            </div>
-          </div>
-          <div class="setup" style="--c: var(--short)">
-            <div class="grade">A<small>SHORT</small></div>
-            <div>
-              <h3>650 C1 fade</h3>
-              <p class="why">Tanuki CF4 at 650 (C1, cT, Ab2, nCV), plus Monday's POC 650.50 and the RNG high 650.47. It sits above HVL, where gamma is positive and moves get absorbed, which suits a fade. It's far away on a half day.</p>
-              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>649.60–650.40</b><b>651.40</b><b>647.00 · 644.00</b><b>2.1 / 4.3</b></div>
+              <h3>645 HVL hold long</h3>
+              <p class="why">Tanuki HVL and P4 at 645 with C5 at 646, plus Dec 7 VAH 645.20, Dec 8 VAL 646.20 and Wednesday's IB low 646.49. This is the line between absorbed moves and extended moves. Buy a hold, not a slice through it.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>645.10–645.70</b><b>643.90</b><b>648.40 · 650.00 · 651.00</b><b>2.0 / 3.1 / 3.7</b></div>
             </div>
           </div>
           <div class="setup" style="--c: var(--long)">
-            <div class="grade">B<small>LONG</small></div>
+            <div class="grade">A<small>LONG</small></div>
             <div>
-              <h3>634.88 pivot failed-break long</h3>
-              <p class="why">Wednesday's high, Tuesday's VAL 634.10, the ON mid 634.35 and Tanuki P3 635. That's a single label, not a stack. It's below HVL, so there's no first-touch buy: wait for a dip under 634.50, then a 5-minute close back above 635.</p>
-              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>634.60–635.20</b><b>633.50</b><b>637.90 · 640.00</b><b>2.1 / 3.6</b></div>
+              <h3>650 acceptance long</h3>
+              <p class="why">The 650 six-label stack (C1, cT, Ab1, D+, nCOI, COI) is also max pain and Dec 8 VAH 650.20. Graded A, not A+, because a max-pain pin can stall it. Buy only after a 30-minute close above 650.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>650.10–650.60</b><b>648.90</b><b>653.80 · 655.39</b><b>2.4 / 3.5</b></div>
             </div>
           </div>
           <div class="setup" style="--c: var(--short)">
             <div class="grade">B<small>SHORT</small></div>
             <div>
-              <h3>630 break short</h3>
-              <p class="why">Tanuki P2 and Ab3 at 630, the second-largest put strike ($9.5M), sit between the ON low 631.07 and Wednesday's M low 629.00. Below there, negative gamma extends the move. Take it only after a 5-minute close under 629.40.</p>
-              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>629.40–630.00</b><b>631.10</b><b>627.70 · 625.00 · 621.95</b><b>1.4 / 3.4 / 5.5</b></div>
+              <h3>655 tail rejection short</h3>
+              <p class="why">Wednesday's high 655.39 and its selling tail, the overnight POC 655.40, and Tanuki CV 655, which is only a single label. The overnight already traded through it to 658.23, so sell only a clear rejection.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>654.90–655.40</b><b>656.60</b><b>653.00 · 651.00 · 650.00</b><b>1.5 / 2.9 / 3.6</b></div>
+            </div>
+          </div>
+          <div class="setup" style="--c: var(--long)">
+            <div class="grade">B<small>LONG</small></div>
+            <div>
+              <h3>641.40 failed-break long</h3>
+              <p class="why">Wednesday's low and buying tail, with Dec 7's low at 641.29 (a double bottom) and Tanuki pT 642. It sits below HVL, so there are no first-touch longs: wait for a break, then two 30-minute closes back above 641.40.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>641.20–641.80</b><b>639.90</b><b>643.31 · 645.00</b><b>1.1 / 2.2</b></div>
+            </div>
+          </div>
+          <div class="setup" style="--c: var(--short)">
+            <div class="grade">B<small>SHORT</small></div>
+            <div>
+              <h3>640.38 ON-low break short</h3>
+              <p class="why">Below HVL, in negative gamma, breaks extend. The target is P1 637 (P1, Ab2 and D−, a −$9.9M strike). There is no profile reference at 637, so it stays a B. Take it only on a 5-minute close below 640.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>640.00–640.40</b><b>641.60</b><b>638.10 · 637.00</b><b>1.5 / 2.3</b></div>
             </div>
           </div>
         </div>
@@ -224,43 +226,42 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
   <section class="panel" aria-labelledby="src-h">
     <div>
       <h2 id="src-h">What each source says</h2>
-      <p class="sub">Read from the app's source strings in the QQQ folder. Nothing here was looked up separately.</p>
+      <p class="sub">Read from the app's source strings (data run at 10:35 PM ET Wednesday). Nothing here was looked up separately.</p>
     </div>
-    <p class="agree"><b>This plan has a single gamma source.</b> TLADe and XposureFlow cover only the S&amp;P, so TanukiTrade is the only gamma read for QQQ. Its labels count as one source, and the market profile is the independent second leg. They agree most at <b>640</b> (CF5 + Tue VAH 639.70) and <b>650</b> (CF4 + Mon POC 650.50 + RNG high).</p>
+    <p class="agree"><b>This plan has a single gamma source.</b> TanukiTrade is the only gamma source for QQQ; TLADe and XposureFlow cover only the S&amp;P. A Tanuki label stack counts as one source, and the market profile is the independent second leg. The two agree at <b>645–646.5</b> (HVL with Dec 7 VAH and Dec 8 VAL) and <b>650</b> (C1 and max pain with Dec 8 VAH).</p>
     <div class="sources">
       <div class="src" style="--c: var(--gamma)">
         <h3>TanukiTrade (only gamma source)</h3>
-        <div class="asof warn">STALE · snapshot Thu 15:59 ET (about 4 h old) · Nov 27 expiry · spot 636.62</div>
+        <div class="asof">Wed 15:59 ET snapshot · Dec 10 expiry (1 DTE) · spot 652.60 · <span class="warn">STALE: 6.5 h old, before the overnight</span></div>
         <dl>
-          <dt>State</dt><dd>NEG_EXTENSION (spot below P1 640), negative polarity, not broken. Moves extend.</dd>
-          <dt>Ladder</dt><dd>P1 640 ≤ pT 640 ≤ HVL 647 ≤ cT 650 ≤ C1 650</dd>
-          <dt>Net GEX</dt><dd>−$44.7M (change +$18.5M, less negative) · net DEX −$1,656M (change +$1,289M)</dd>
-          <dt>Range</dt><dd>Smart range 621.95–650.47 (−14.67 / +13.85), put skew</dd>
-          <dt>Max pain</dt><dd>644 (+1.16%): a settlement magnet above spot</dd>
-          <dt>IV</dt><dd>IV rank 79.1 · percentile 99.99 · IVX 37.5 (−9.9% over 5 days)</dd>
-          <dt>Stacks</dt><dd>640 CF5 · 650 CF4 · 600 CF3 · 700 CF3 · 630 CF2 · 625 CF2</dd>
-          <dt>GEX</dt><dd>640 −13.75 · 630 −9.54 · 650 +7.51 · 635 −6.71 · 620 −3.80 · 615 −3.69 ($M)</dd>
+          <dt>State</dt><dd>POS_EXTENSION at 652.60 (at or above C1 650). At ON last 647, spot sits between HVL and cT, so the state is POS_TRANSITION (mixed). Below 645 it turns negative and moves extend.</dd>
+          <dt>Ladder</dt><dd>P1 637 · pT 642 · HVL 645 · cT 650 · C1 650 (in order, not broken)</dd>
+          <dt>Net GEX</dt><dd class="neg">−$5.78M, down $14.59M vs the prior close. Net DEX −$179.8M (+$451.0M).</dd>
+          <dt>Range</dt><dd>Smart range 638.10–665.82 (−14.5 / +13.2, put skew)</dd>
+          <dt>Max pain</dt><dd>650 (−0.52% from spot), on the C1 stack: a settlement magnet</dd>
+          <dt>IV</dt><dd>IV rank 61.9 · percentile 93.4 · IVX 31.6 (+1.1% over 5 days)</dd>
+          <dt>Stacks</dt><dd>650 ×6 · 627 ×4 · 637 ×3 · 648, 660, 645, 665 ×2</dd>
+          <dt>GEX</dt><dd>650 +10.87 · 637 −9.89 · 627 −4.93 · 670 +4.10 · 665 +3.23 · 640 −2.17 · 645 −1.77 · 660 +1.74 ($M)</dd>
         </dl>
       </div>
       <div class="src" style="--c: var(--long)">
         <h3>Market profile</h3>
-        <div class="asof">TradingView 30-min RTH · Wed Nov 25 + 30 sessions</div>
+        <div class="asof">30-min RTH · Wed Dec 9 · file 22:35 (fresh)</div>
         <dl>
-          <dt>Day</dt><dd>Trend up · range 27.1 · IB 11.64 · range extension up F–M · RF +12</dd>
-          <dt>Value</dt><dd>VAH 627.70 · POC 614.30 · VAL 608.90 · lower again (b-shape: value built early)</dd>
-          <dt>Ends</dt><dd>Buying tail 607.74–608.50 (double bottom with Nov 20 606.26) · small selling tail 634.70–634.88</dd>
-          <dt>Close</dt><dd>633.95, upper third, above value</dd>
-          <dt>Context</dt><dd>Down from 729 (Oct 15). Tue value 634.10–639.70 (POC 637.90), Mon value 648.30–653.30</dd>
-          <dt>IB</dt><dd>30-session median 7.37 · narrow IB 4.40</dd>
+          <dt>Day</dt><dd>Open drive up, in value · IB 646.49–655.39 (8.9) · range extension down in J–M · neutral variation down · P shape</dd>
+          <dt>Value</dt><dd>VAH 653.8 · POC 651 · VAL 647 · overlapping higher (second higher-value day)</dd>
+          <dt>Ends</dt><dd>Buying tail 641.40–643.20 · selling tail 654.90–655.39 · M rally to close 653.84 (upper third, above value)</dd>
+          <dt>Context</dt><dd>Balance 641–655 since Dec 7 · double bottom 641.29 / 641.40 · 30-session median IB 8.95</dd>
         </dl>
       </div>
       <div class="src" style="--c: var(--info)">
-        <h3>Overnight</h3>
-        <div class="asof warn">STALE · ONX1 as of Wed Nov 25 19:30 ET, 7 bars only</div>
+        <h3>Overnight (in progress)</h3>
+        <div class="asof">ONX1 as of 22:30 ET · 13 bars</div>
         <dl>
-          <dt>Range</dt><dd>631.07–637.63, entirely above Wednesday's high (24% of its range)</dd>
-          <dt>Inventory</dt><dd>Balanced · 42% of TPOs above settle (ONPCT 58) · ON POC 632.40 · last 636.67</dd>
-          <dt>Note</dt><dd class="warn">Thanksgiving Globex trade isn't in this file. Recheck ONH/ONL before 9:30</dd>
+          <dt>Range</dt><dd>658.23–640.38 (128% of Wednesday's range, outside it on both sides)</dd>
+          <dt>Inventory</dt><dd>Balanced · 33% of TPOs above settle (ONPCT 67) · ON POC 655.40 · mid 649.31</dd>
+          <dt>Last</dt><dd>647.00, at Wednesday's VAL (in value)</dd>
+          <dt>Note</dt><dd class="warn">Early overnight only: the high and low can still extend before 9:30</dd>
         </dl>
       </div>
     </div>
@@ -270,27 +271,27 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
     <div>
       <h3>Before the open</h3>
       <ul>
-        <li>It's a half day, closing at 13:00 ET. Expect thin volume, and balance is more likely than a trend.</li>
-        <li>Both the Tanuki and overnight data are stale. Refresh them before trusting 640 and 634.88.</li>
-        <li>Note where it opens: below <b>607.74</b>, inside to <b>627.70</b>, or above (the expected case).</li>
+        <li>Built at 22:35 ET Wednesday. Tanuki carries the 15:59 snapshot (stale, before the overnight), and the overnight is only 13 bars in.</li>
+        <li>Note where 9:30 opens: below <b>641.40</b>, inside, or above <b>653.80</b>. From 647, it is likely to open in value, which points to rotation.</li>
+        <li>Watch the opening type. An open-drive or open-test-drive off 645–647 confirms the bull case. An open-auction around 650 means a pin.</li>
       </ul>
     </div>
     <div>
       <h3>During the session</h3>
       <ul>
-        <li>Fast arrival: if price moves <b>1.50+</b> in the 30 minutes before reaching a zone, wait for a 5-minute close back inside it.</li>
-        <li>IB under <b>4.40</b>: trade smaller and expect rotation.</li>
-        <li>Below HVL <b>647</b>, no support longs on the first touch.</li>
-        <li>Skip the middle zones: <b>635.60–639.40</b>, <b>644.20–646.60</b> and <b>631.30–634.30</b>.</li>
-        <li>Two 30-minute closes below <b>629.00</b>: cut long size.</li>
+        <li>Fast arrival: <b>1.50+</b> in the 30 minutes before a zone means wait for a 5-minute close back inside it.</li>
+        <li>IB under <b>5.37</b> (60% of the 8.95 median): trade smaller and expect rotation around 650.</li>
+        <li>Below HVL <b>645</b>, no support longs on the first touch.</li>
+        <li>Skip the middle: <b>648.60–649.80</b> and <b>651.40–653.20</b>.</li>
+        <li>Two 30-minute closes below <b>643.31</b>: cut long size.</li>
       </ul>
     </div>
     <div>
       <h3>Volatility</h3>
       <ul>
-        <li>IV percentile is 99.99 in negative gamma, so 1.30 stops are tight. Use half size.</li>
-        <li>Two 30-minute closes below <b>627.70</b>: stand aside on longs.</li>
-        <li>Friday's expiry: max pain is 644, so watch for a late pull toward 644 if price is above 640.</li>
+        <li>IV percentile 93 and an overnight range of 128% of Wednesday's: 1.3-point stops are tight, so use half size on the first trade.</li>
+        <li>Two 30-minute closes below <b>641.40</b>: stand aside on longs.</li>
+        <li>Dec 10 is the expiry Tanuki read (1 DTE), so max pain 650 can pin into the close.</li>
       </ul>
     </div>
   </section>
@@ -304,12 +305,12 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
       .then(()=>{this.textContent='Copied'; setTimeout(()=>this.textContent='Copy',1500)})"
       style="background:#3dff7a;color:#050c07;border:0;border-radius:4px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer">Copy</button>
   </div>
-  <pre id="vats-plan-text" style="margin:0;white-space:pre-wrap;word-break:break-all;user-select:all">D,2026-11-27;P,SYM,QQQ;P,VAH,627.70;P,VAL,608.90;P,POC,614.30;P,PLOW,607.74;P,PIVOT,634.88;P,CHANGE,629.00;P,INVAL,627.70;P,SETTLE,633.95;P,ZG,647.00;P,NARROWIB,4.40;P,FAST,1.50;P,BIAS,1;P,ONH,637.63;P,ONL,631.07;P,ONPCT,58;P,WUNIT,M;L,TK RNG high 650.47 / TK C2 660 above,650.47,1;L,TK C1 cT Ab2 nCV 650 / Mon POC 650.50,650.00,3;L,Mon VAL 648.30,648.30,1;L,TK HVL 647,647.00,3;L,TK MP max pain 644 / Tue high 643.46,644.00,2;L,TK P1 pT Ab1 D- CV 640 / Tue VAH 639.70 / Fri VAH 641,640.00,4;L,Tue POC 637.90 / ON high 637.63,637.90,2;L,TK P3 635 / Wed high 634.88 / ON mid 634.35 / Tue VAL 634.10 (pivot),634.88,3;L,ON low 631.07 / Tue low 631.15,631.07,2;L,TK P2 Ab3 630,630.00,2;L,Wed M-period low (change),629.00,1;L,Wed VAH (inval),627.70,2;L,TK P7 D+ 625,625.00,2;L,TK RNG low 621.95 / TK P4 620,621.95,1;L,TK P5 615 / Wed POC 614.30,614.30,2;L,Wed VAL 608.90 / Wed low 607.74 / Fri low 606.26,607.74,3;L,TK P6 nPV PV 600,600.00,2;W,640,13.75;W,630,9.54;W,650,7.51;W,635,6.71;W,620,3.80;W,615,3.69;W,660,2.89;W,625,2.74;N,No-trade: Tue value middle around POC,635.60,639.40;N,No-trade: max pain to HVL,644.20,646.60;N,No-trade: ON low to pivot,631.30,634.30;S,640 break-and-go long,L,640.40,640.90,639.30,643.46,644.00,647.00,A+,X;S,640 stack rejection short,S,639.70,640.40,641.40,637.90,635.00,,A,X;S,650 C1 fade,S,649.60,650.40,651.40,647.00,644.00,,A,X;S,634.88 failed-break long,L,634.60,635.20,633.50,637.90,640.00,,B,X;S,630 break short,S,629.40,630.00,631.10,627.70,625.00,621.95,B,XC;T,A,Below 607.74 Wed low needs a 4.5 pct drop - not expected. No longs on first touch below HVL 647. Stand aside;T,B,A to B: two 30m closes back above 607.74 = failed break. Rotation to 614.30 Wed POC. No other setups that low;T,C,Inside Wed value 607.74-627.70: bull case off. Sell bounces into 627.70 toward 621.95 and 614.30;T,X,Open above 627.70 Wed VAH (spot ~636.6). Bull above 634.88. Buy acceptance over 640 for 643.46 644 647. Fade 640 only on rejection;T,W,Change: two 30m closes below 629.00 Wed M low = longs half size. 630 break short active toward 625;T,I,Off: two 30m closes below 627.70 Wed VAH = bull case off. Back in Wed value - target 621.95 RNG low then 614.30;T,PRE,Half day - close 13:00 ET. Tanuki (Thu 15:59) and ON (Wed 19:30) are stale. Tanuki is the only gamma source. Skip 635.60-639.40;</pre>
+  <pre id="vats-plan-text" style="margin:0;white-space:pre-wrap;word-break:break-all;user-select:all">D,2026-12-10;P,SYM,QQQ;P,VAH,653.80;P,VAL,647.00;P,POC,651.00;P,PLOW,641.40;P,PIVOT,645.00;P,CHANGE,643.31;P,INVAL,641.40;P,SETTLE,653.84;P,ZG,645.00;P,NARROWIB,5.37;P,FAST,1.50;P,BIAS,1;P,ONH,658.23;P,ONL,640.38;P,ONPCT,67;P,WUNIT,M;L,TK C3 Ab3 665 / TK RNG high 665.82,665.00,2;L,TK C4 nCV 660,660.00,2;L,ON high 658.23,658.23,2;L,Dec 9 high 655.39 / selling tail / ON POC 655.40 / TK CV 655,655.39,3;L,Dec 9 VAH 653.80 / settle 653.84,653.80,2;L,Dec 9 POC 651.00,651.00,2;L,TK C1 cT Ab1 D+ COI 650 / TK max pain 650 / Dec 8 VAH 650.20,650.00,4;L,TK nPV PV 648 / Dec 8 POC 648.40,648.40,2;L,Dec 9 VAL 647.00 / ON last 647,647.00,2;L,TK C5 646 / Dec 8 VAL 646.20 / Dec 9 IB low 646.49,646.20,2;L,TK HVL P4 645 / Dec 7 VAH 645.20 (pivot),645.00,4;L,Dec 9 M-period low (change),643.31,1;L,TK pT 642 / Dec 9 buying tail 641.40-643.20,642.00,2;L,Dec 9 low 641.40 / Dec 7 low 641.29 (inval),641.40,3;L,ON low 640.38,640.38,2;L,TK P3 640,640.00,1;L,TK RNG low 638.10,638.10,1;L,TK P1 Ab2 D- 637,637.00,3;L,TK P2 nPOI POI AbOI 627,627.00,2;W,650,10.87;W,637,9.89;W,627,4.93;W,670,4.10;W,665,3.23;W,640,2.17;W,645,1.77;W,660,1.74;N,No-trade: 650 max-pain pin chop,648.60,649.80;N,No-trade: Dec 9 upper value middle,651.40,653.20;S,645 HVL hold long,L,645.10,645.70,643.90,648.40,650.00,651.00,A+,C;S,650 acceptance long,L,650.10,650.60,648.90,653.80,655.39,,A,CX;S,655 tail rejection short,S,654.90,655.40,656.60,653.00,651.00,650.00,B,CX;S,641.40 failed-break long,L,641.20,641.80,639.90,643.31,645.00,,B,A;S,640.38 ONL break short,S,640.00,640.40,641.60,638.10,637.00,,B,A;T,A,Below 641.40 Dec 9 low: bull off and below HVL 645 moves extend. Short a 640.38 ONL break toward 638.10 and 637 P1. No first-touch longs;T,B,A to B: two 30m closes back above 641.40 = failed break. Long the reclaim toward 643.31 and 645 HVL;T,C,Inside 641.40-653.80: buy 645 HVL holds toward 648.40 and the 650 pin. Sell 655 rejections. Skip 648.60-649.80 and 651.40-653.20;T,X,Above 653.80 VAH: value moving higher. Hold longs toward 655.39 and 658.23 ONH. Short only a clear rejection at 655.40;T,W,Change: two 30m closes below 643.31 Dec 9 M low = longs half size. HVL 645 lost so moves can extend;T,I,Off: two 30m closes below 641.40 Dec 9 low = bull case off. Target 640.38 ONL then 638.10 RNG low and 637 P1;T,PRE,Tanuki is the only gamma source and its 15:59 Dec 9 snapshot is stale. ON in progress 640.38-658.23 at 22:30 - recheck at the open;</pre>
   <div style="margin-top:8px;color:#1f9e4a">VATS2 puts this in the VATS Multi Map's plan slot for QQQ. To paste it by hand, use any empty "Plan slot".</div>
 </section>
 <footer>
-    <div>Sources: the app's QQQ strings, written 8:04–8:05 PM ET Thu Nov 26. TK2 (TanukiTrade key levels, 15:59 snapshot, Nov 27 expiry, stale). MP1 (TradingView 30-minute RTH profiles for Nov 24 and Nov 25, plus the last 30 sessions). ONX1 (overnight as of Nov 25 19:30, stale).</div>
-    <div>Grades count agreeing signals; they are not measured win rates. Educational analysis, not personalized financial advice.</div>
+    <div>Sources: the VATS Multi strings for QQQ, data run Wed Dec 9 10:35 PM ET: TK2 (TanukiTrade key levels, 15:59 snapshot, Dec 10 expiry), MP1 (30-minute RTH profiles for Dec 8 and Dec 9, plus the last 30 sessions), and ONX1 (overnight in progress as of 22:30).</div>
+    <div>Plan string: data\QQQ\incoming.txt. Grades count agreeing signals; they are not measured win rates. Educational analysis, not personalized financial advice.</div>
   </footer>
 </div>
 
@@ -317,7 +318,7 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
 (function () {
   const svg = document.getElementById('ladder');
   const NS = 'http://www.w3.org/2000/svg';
-  const TOP = 30, HI = 652, LO = 605, K = 18.5;
+  const TOP = 30, HI = 667, LO = 635, K = 26.5;
   const y = p => TOP + (HI - p) * K;
   const AX = 84, WALL_X = 92, WALL_MAX = 108, SET_X = 210, SET_W = 200, LINE_END = 416, LBL_X = 424;
   function el(tag, attrs, text) {
@@ -336,7 +337,7 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
   pl.setAttribute('style', 'stroke: var(--line-strong); stroke-width: 1.5');
   pat.appendChild(pl); defs.appendChild(pat);
 
-  for (let p = 605; p <= 650; p += 5) {
+  for (let p = 635; p <= 667; p += 5) {
     el('line', { x1: AX - 4, x2: AX, y1: y(p), y2: y(p), style: 'stroke: var(--line-strong)' });
     el('text', { x: AX - 8, y: y(p) + 3.5, 'text-anchor': 'end', style: 'fill: var(--muted); font: 10px var(--mono)' }, p);
   }
@@ -344,27 +345,28 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
   [['TANUKI GEX', WALL_X], ['SETUP ZONES', SET_X], ['LEVELS', LBL_X]].forEach(([t, x]) =>
     el('text', { x, y: 14, style: 'fill: var(--muted); font: 600 9.5px var(--mono); letter-spacing: .08em' }, t));
 
-  [[644.2, 646.6], [635.6, 639.4], [631.3, 634.3]].forEach(([a, b]) => {
+  [[648.6, 649.8], [651.4, 653.2]].forEach(([a, b]) => {
     el('rect', { x: WALL_X, y: y(b), width: SET_X + SET_W - WALL_X, height: y(a) - y(b), fill: 'url(#hatch)', style: 'opacity: .55' });
     el('text', { x: SET_X + SET_W - 4, y: y((a + b) / 2) + 3, 'text-anchor': 'end', style: 'fill: var(--muted); font: 600 9px var(--mono); letter-spacing: .08em' }, 'NO-TRADE');
   });
 
   const levels = [
-    [650.5, 'C1 cT Ab2 650 · Mon POC 650.50 · RNG high', 3],
-    [648.3, 'Mon VAL', 1],
-    [647, 'Tanuki HVL', 3],
-    [644, 'Max pain 644 · Tue high 643.46', 2],
-    [640, 'P1 pT Ab1 D− CV · Tue VAH 639.70', 3],
-    [637.9, 'Tue POC · ON high 637.63', 2],
-    [634.88, 'Wed high · P3 635 · Tue VAL 634.10', 3],
-    [631.07, 'ON low · Tue low 631.15', 2],
-    [630, 'P2 · Ab3', 2],
-    [627.7, 'Wed VAH', 2],
-    [625, 'P7 · D+', 2],
-    [621.95, 'RNG low · P4 620', 1],
-    [614.3, 'Wed POC · P5 615', 2],
-    [608.9, 'Wed VAL', 1],
-    [607.74, 'Wed low · buying tail · Nov 20 low 606.26', 3]
+    [665, 'TK C3 Ab3 · RNG high 665.82', 2],
+    [660, 'TK C4 nCV', 2],
+    [658.23, 'ON high', 2],
+    [655.39, 'Wed high · tail · ON POC 655.40 · TK CV', 3],
+    [653.8, 'Wed VAH · settle 653.84', 2],
+    [651, 'Wed POC', 2],
+    [650, 'TK C1 cT Ab1 D+ COI · max pain · Dec 8 VAH', 3],
+    [648.4, 'TK nPV PV 648 · Dec 8 POC', 2],
+    [647, 'Wed VAL · ON last', 2],
+    [646.2, 'TK C5 646 · Dec 8 VAL · IB low 646.49', 2],
+    [645, 'TK HVL P4 · Dec 7 VAH 645.20', 3],
+    [642, 'TK pT · buying tail 641.40–643.20', 2],
+    [640.38, 'ON low', 2],
+    [640, 'TK P3', 1],
+    [638.1, 'TK RNG low', 1],
+    [637, 'TK P1 Ab2 D−', 3]
   ];
   levels.forEach(([p, name, w]) => {
     el('line', { x1: AX, x2: LINE_END, y1: y(p), y2: y(p),
@@ -379,15 +381,15 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
     t.appendChild(a); t.appendChild(b);
   });
 
-  const walls = [[650, 7.51], [647, 2.24], [640, 13.75], [636, 1.66], [635, 6.71], [630, 9.54], [625, 2.74], [620, 3.8], [615, 3.69], [610, 1.98]];
-  walls.forEach(([p, w]) => el('rect', { x: WALL_X, y: y(p) - 3.5, width: WALL_MAX * w / 13.75, height: 7, rx: 2, style: 'fill: var(--gamma); opacity: .85' }));
+  const walls = [[650, 10.87], [637, -9.89], [665, 3.23], [640, -2.17], [645, -1.77], [660, 1.74], [646, 1.35], [649, -1.15], [638, -1.14]];
+  walls.forEach(([p, w]) => el('rect', { x: WALL_X, y: y(p) - 3.5, width: WALL_MAX * Math.abs(w) / 10.87, height: 7, rx: 2, style: `fill: ${w > 0 ? 'var(--gamma)' : 'var(--short)'}; opacity: .85` }));
 
   const setups = [
-    [649.6, 650.4, 'short', .2, 'A ▼ 650 C1 fade · stop 651.40'],
-    [640.4, 640.9, 'long', .38, 'A+ ▲ 640 break-and-go · stop 639.30'],
-    [639.7, 640.4, 'short', .25, 'A ▼ 640 rejection · stop 641.40'],
-    [634.6, 635.2, 'long', .25, 'B ▲ 634.88 failed break · stop 633.50'],
-    [629.4, 630.0, 'short', .25, 'B ▼ 630 break · stop 631.10']
+    [654.9, 655.4, 'short', .22, 'B ▼ 655 tail rejection · stop 656.60'],
+    [650.1, 650.6, 'long', .3, 'A ▲ 650 acceptance · stop 648.90'],
+    [645.1, 645.7, 'long', .38, 'A+ ▲ 645 HVL hold · stop 643.90'],
+    [641.2, 641.8, 'long', .22, 'B ▲ 641.40 failed break · stop 639.90'],
+    [640.0, 640.4, 'short', .22, 'B ▼ 640.38 ONL break · stop 641.60']
   ];
   setups.forEach(([lo, hi, dir, op, label]) => {
     const c = dir === 'long' ? 'var(--long)' : 'var(--short)';
@@ -400,21 +402,20 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
     el('rect', { x: 2, y: y(p) - 8, width: 74, height: 16, rx: 3, style: `fill: ${color}` });
     el('text', { x: 39, y: y(p) + 3.5, 'text-anchor': 'middle', style: 'fill: var(--pill-ink); font: 600 9.5px var(--mono); letter-spacing: .03em' }, pill);
   }
-  special(627.7, 'var(--pivot)', true, 'INVAL 627.70', 2);
-  special(629, 'var(--pivot)', true, 'CHANGE 629', 1.5);
-  special(634.88, 'var(--pivot)', false, 'PIVOT 634.88', 2);
-  special(647, 'var(--gamma)', true, 'HVL 647', 1.2);
+  special(641.4, 'var(--pivot)', true, 'INVAL 641.40', 2);
+  special(643.31, 'var(--pivot)', true, 'CHG 643.31', 1.5);
+  special(645, 'var(--pivot)', false, 'PIVOT 645', 2);
 
-  const LP = 636.62;
+  const LP = 647;
   el('line', { x1: AX, x2: LINE_END, y1: y(LP), y2: y(LP), style: 'stroke: var(--info); stroke-width: 1.2; stroke-dasharray: 1 3' });
   el('rect', { x: 2, y: y(LP) - 8, width: 74, height: 16, rx: 3, style: 'fill: var(--info)' });
-  el('text', { x: 39, y: y(LP) + 3.5, 'text-anchor': 'middle', style: 'fill: var(--pill-ink); font: 600 9.5px var(--mono)' }, 'SPOT 636.62');
+  el('text', { x: 39, y: y(LP) + 3.5, 'text-anchor': 'middle', style: 'fill: var(--pill-ink); font: 600 9.5px var(--mono)' }, 'ON 647.00');
   el('path', { d: `M ${AX - 1} ${y(LP) - 5} L ${AX + 7} ${y(LP)} L ${AX - 1} ${y(LP) + 5} Z`, style: 'fill: var(--info)' });
 
-  const shade = el('rect', { x: AX + 1, y: TOP - 10, width: 4, height: y(634.88) - TOP + 10, style: 'fill: var(--long); opacity: .5' });
-  el('rect', { x: AX + 1, y: y(634.88), width: 4, height: y(629) - y(634.88), style: 'fill: var(--long); opacity: .22' });
-  el('rect', { x: AX + 1, y: y(629), width: 4, height: y(627.7) - y(629), style: 'fill: var(--pivot); opacity: .45' });
-  el('rect', { x: AX + 1, y: y(627.7), width: 4, height: y(LO) + 6 - y(627.7), style: 'fill: var(--short); opacity: .45' });
+  const shade = el('rect', { x: AX + 1, y: TOP - 10, width: 4, height: y(645) - TOP + 10, style: 'fill: var(--long); opacity: .55' });
+  el('rect', { x: AX + 1, y: y(645), width: 4, height: y(643.31) - y(645), style: 'fill: var(--long); opacity: .25' });
+  el('rect', { x: AX + 1, y: y(643.31), width: 4, height: y(641.4) - y(643.31), style: 'fill: var(--pivot); opacity: .45' });
+  el('rect', { x: AX + 1, y: y(641.4), width: 4, height: y(LO) - y(641.4), style: 'fill: var(--short); opacity: .45' });
   svg.insertBefore(shade, svg.children[1]);
 })();
 </script>
