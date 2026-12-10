@@ -1,0 +1,422 @@
+<title>QQQ Dec 10 Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f5; --panel: #ffffff; --panel-2: #f6f8fb; --fg: #16202c; --muted: #5a6778;
+  --line: #d6dde6; --line-strong: #9aa7b6; --short: #c7362f; --long: #16834d; --gamma: #6c46d6;
+  --pivot: #b26d0c; --info: #2470b8; --pill-ink: #ffffff;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d141d; --panel: #141d29; --panel-2: #18232f; --fg: #e1e7ee; --muted: #8b99aa;
+    --line: #253243; --line-strong: #4b5b6e; --short: #f2645c; --long: #45c486; --gamma: #a98cff;
+    --pivot: #eba845; --info: #62aef5; --pill-ink: #0d141d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d141d; --panel: #141d29; --panel-2: #18232f; --fg: #e1e7ee; --muted: #8b99aa;
+  --line: #253243; --line-strong: #4b5b6e; --short: #f2645c; --long: #45c486; --gamma: #a98cff;
+  --pivot: #eba845; --info: #62aef5; --pill-ink: #0d141d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 40px;
+}
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px; }
+header { display: grid; gap: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.runtime { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--line-strong); color: var(--muted); justify-self: start; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 56px); line-height: .95; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h1 .up { color: var(--long); }
+.thesis { font-size: 16px; max-width: 72ch; margin: 0; }
+.thesis b { font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.chip span { color: var(--muted); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+.chip.short b { color: var(--short); } .chip.pivot b { color: var(--pivot); } .chip.gamma b { color: var(--gamma); } .chip.long b { color: var(--long); }
+h2 { font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: .02em; margin: 0; text-transform: uppercase; }
+.sub { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
+.main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 960px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.ladder-scroll { overflow-x: auto; }
+#ladder { width: 100%; min-width: 600px; height: auto; display: block; }
+#ladder text { font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+.flow { display: grid; gap: 10px; }
+.open-node { justify-self: start; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 6px; background: var(--fg); color: var(--bg); }
+.branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .branches { grid-template-columns: minmax(0, 1fr); } }
+.br { border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 8px; padding: 10px 12px; background: var(--panel-2); display: grid; gap: 6px; align-content: start; min-width: 0; }
+.br .when { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.br .name { font-family: var(--display); font-size: 21px; font-weight: 700; line-height: 1; color: var(--c); }
+.br p { margin: 0; font-size: 13px; }
+.br .live { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.tag { display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--c); color: var(--pill-ink); letter-spacing: .04em; vertical-align: 2px; }
+.followon { border: 1px dashed var(--line-strong); border-radius: 8px; padding: 10px 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
+.followon .k { font-family: var(--display); font-weight: 700; font-size: 19px; }
+.followon p { margin: 0; font-size: 13px; }
+.setups { display: grid; gap: 8px; }
+.setup { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
+.grade { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1; color: var(--c); text-align: center; padding-top: 2px; }
+.grade small { display: block; font-family: var(--mono); font-size: 9.5px; font-weight: 600; letter-spacing: .08em; margin-top: 4px; }
+.setup h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.setup .why { margin: 2px 0 6px; font-size: 12.5px; color: var(--muted); }
+.nums { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 2px 18px; font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.nums span { color: var(--muted); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 480px) { .nums { grid-template-columns: repeat(2, auto); } }
+.agree { margin: 0; font-size: 14px; }
+.agree b { font-family: var(--mono); font-weight: 600; font-size: 13px; }
+.sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+.src { border: 1px solid var(--line); border-left: 3px solid var(--c, var(--gamma)); border-radius: 8px; padding: 10px 12px; background: var(--panel-2); display: grid; gap: 6px; align-content: start; min-width: 0; }
+.src h3 { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: .02em; }
+.src .asof { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.src dl { margin: 0; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 3px 10px; font-size: 12.5px; }
+.src dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 1px; }
+.src dd { margin: 0; font-variant-numeric: tabular-nums; }
+.src .warn { color: var(--pivot); font-weight: 600; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .rules { grid-template-columns: minmax(0, 1fr); } }
+.rules h3 { font-family: var(--display); font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 6px; }
+.rules ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13.5px; }
+.rules b { font-family: var(--mono); font-weight: 600; font-size: 12.5px; }
+footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
+footer a { color: var(--info); }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="runtime">Built Wed Dec 9, 10:35 PM ET · from the 10:35 PM data run</span>
+    <div class="eyebrow">QQQ · Thu Dec 10, 2026 · from the app's strings: TanukiTrade (single gamma source) and the 30-minute RTH profile · checked against Dalton</div>
+    <h1>QQQ Dec 10 Playbook: <span class="up">buy holds above 645 HVL</span></h1>
+    <p class="thesis">Wednesday was a neutral-to-lower variation day that finished strong. It opened inside Tuesday's value, set the high 655.39 in B, then extended lower in J through L to 641.40 and left a 1.8-point buying tail. The M period rallied more than 10 points to close at 653.84, in the upper third and above value. Value has overlapped higher for two days (Dec 7 642–645.2, Dec 8 646.2–650.2, Dec 9 647–653.8) inside a 641–655 balance area. The evening session is already wide: 658.23 to 640.38 (128% of Wednesday's range), balanced inventory, last 647 at Wednesday's VAL, with 67% of overnight TPOs below settle. Tanuki's 650 strike stacks C1, cT, Ab1, D+, COI and max pain, so 650 acts as a magnet. <b>Bullish above the 645 pivot, where HVL, P4 and Dec 7 VAH stack. Two 30-minute closes below 643.31, Wednesday's late M-period low, mean change is under way: cut long size. The bull case is off after two 30-minute closes below 641.40, Wednesday's low.</b></p>
+    <div class="chips">
+      <div class="chip"><span>ON last</span><b>647.00</b><span>22:30</span></div>
+      <div class="chip"><span>Settle</span><b>653.84</b></div>
+      <div class="chip pivot"><span>Pivot</span><b>645.00</b></div>
+      <div class="chip pivot"><span>Change</span><b>643.31</b></div>
+      <div class="chip short"><span>Invalidation</span><b>641.40</b></div>
+      <div class="chip gamma"><span>TK HVL</span><b>645.00</b></div>
+      <div class="chip gamma"><span>Max pain</span><b>650.00</b></div>
+      <div class="chip long"><span>Support</span><b>645–646.5 · 641.4</b></div>
+      <div class="chip"><span>TK range</span><b>638.10–665.82</b></div>
+    </div>
+  </header>
+
+  <div class="main">
+    <section class="panel" aria-labelledby="ladder-h">
+      <div>
+        <h2 id="ladder-h">Level ladder</h2>
+        <p class="sub">To scale, 635–667. Thicker lines mark levels where Tanuki and the profile agree.</p>
+      </div>
+      <div class="ladder-scroll">
+        <svg id="ladder" viewBox="0 0 680 900" role="img" aria-label="QQQ price ladder from 635 to 667 showing Tanuki net GEX strikes, setup zones, no-trade zones, the 645 pivot, the 643.31 change line, the 641.40 invalidation and the overnight last price 647"></svg>
+      </div>
+      <div class="legend">
+        <span><i style="background:color-mix(in srgb, var(--short) 40%, transparent); border:1px solid var(--short)"></i>Short zone</span>
+        <span><i style="background:color-mix(in srgb, var(--long) 40%, transparent); border:1px solid var(--long)"></i>Long zone</span>
+        <span><i style="background:var(--gamma)"></i>Tanuki +GEX strike (length = size)</span>
+        <span><i style="background:var(--short)"></i>Tanuki −GEX strike</span>
+        <span><i style="background:repeating-linear-gradient(135deg, var(--line-strong) 0 2px, transparent 2px 6px)"></i>No-trade</span>
+        <span><i style="background:var(--pivot); height:3px"></i>Pivot / change / invalidation</span>
+      </div>
+    </section>
+
+    <div style="display:grid; gap:20px; min-width:0">
+      <section class="panel" aria-labelledby="flow-h">
+        <div>
+          <h2 id="flow-h">At 9:30, where does it open?</h2>
+          <p class="sub">Scenarios update on 30-minute period closes. The overnight is still in progress (22:30, 13 bars), so recheck ONH/ONL and inventory before the open.</p>
+        </div>
+        <div class="flow">
+          <div class="open-node">9:30 ET open</div>
+          <div class="branches">
+            <div class="br" style="--c: var(--short)">
+              <div class="when">below 641.40 (Wed low)</div>
+              <div class="name">A · Below the range</div>
+              <p>The bull case is off, and below HVL 645 moves extend. Short a 5-minute close below 640.38 (ON low) toward 638.10 and P1 637. No support longs on the first touch.</p>
+              <div class="live">live: B 640.38 break short, B 641.40 failed-break long (after a reclaim)</div>
+            </div>
+            <div class="br" style="--c: var(--info)">
+              <div class="when">641.40 – 653.80 (likely: about 647)</div>
+              <div class="name">C · Inside the range</div>
+              <p>Positive gamma above 645, so fades work. Buy the 645–645.7 HVL hold toward 648.40 and 650. Buy acceptance over 650. Sell the 655 tail. Skip 648.60–649.80 and 651.40–653.20.</p>
+              <div class="live">live: A+ 645 long, A 650 acceptance, B 655 short</div>
+            </div>
+            <div class="br" style="--c: var(--long)">
+              <div class="when">above 653.80 (Wed VAH)</div>
+              <div class="name">X · Above VAH</div>
+              <p>Value is moving higher. Hold longs toward 655.39 and 658.23 (ON high). Short only a clear rejection at 655.40.</p>
+              <div class="live">live: A 650 acceptance (runner), B 655 short</div>
+            </div>
+          </div>
+          <div class="followon">
+            <span class="k" style="color:var(--long)">A → B</span>
+            <p>Failed break: two 30-minute closes back above 641.40. Long the reclaim toward 643.31 and 645 HVL. <span class="tag" style="--c: var(--long)">B</span></p>
+            <span class="k" style="color:var(--pivot)">Any → change</span>
+            <p>Two 30-minute closes below 643.31, Wednesday's M-period low: change under way. Longs at half size. HVL 645 is lost, so moves can extend.</p>
+            <span class="k" style="color:var(--pivot)">Any → off</span>
+            <p>Two 30-minute closes below 641.40: the bull case is off. Back below Wednesday's buying tail; target 640.38, then 638.10 (RNG low) and 637 (P1).</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="setups-h">
+        <div>
+          <h2 id="setups-h">Setups</h2>
+          <p class="sub">A+ needs a heavy Tanuki stack plus a profile reference within two TPO rows (0.2). R = reward ÷ risk from the zone's middle. Every stop sits beyond the zone and at least 1.3 from its middle.</p>
+        </div>
+        <div class="setups">
+          <div class="setup" style="--c: var(--long)">
+            <div class="grade">A+<small>LONG</small></div>
+            <div>
+              <h3>645 HVL hold long</h3>
+              <p class="why">Tanuki HVL and P4 at 645 with C5 at 646, plus Dec 7 VAH 645.20, Dec 8 VAL 646.20 and Wednesday's IB low 646.49. This is the line between absorbed moves and extended moves. Buy a hold, not a slice through it.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>645.10–645.70</b><b>643.90</b><b>648.40 · 650.00 · 651.00</b><b>2.0 / 3.1 / 3.7</b></div>
+            </div>
+          </div>
+          <div class="setup" style="--c: var(--long)">
+            <div class="grade">A<small>LONG</small></div>
+            <div>
+              <h3>650 acceptance long</h3>
+              <p class="why">The 650 six-label stack (C1, cT, Ab1, D+, nCOI, COI) is also max pain and Dec 8 VAH 650.20. Graded A, not A+, because a max-pain pin can stall it. Buy only after a 30-minute close above 650.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>650.10–650.60</b><b>648.90</b><b>653.80 · 655.39</b><b>2.4 / 3.5</b></div>
+            </div>
+          </div>
+          <div class="setup" style="--c: var(--short)">
+            <div class="grade">B<small>SHORT</small></div>
+            <div>
+              <h3>655 tail rejection short</h3>
+              <p class="why">Wednesday's high 655.39 and its selling tail, the overnight POC 655.40, and Tanuki CV 655, which is only a single label. The overnight already traded through it to 658.23, so sell only a clear rejection.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>654.90–655.40</b><b>656.60</b><b>653.00 · 651.00 · 650.00</b><b>1.5 / 2.9 / 3.6</b></div>
+            </div>
+          </div>
+          <div class="setup" style="--c: var(--long)">
+            <div class="grade">B<small>LONG</small></div>
+            <div>
+              <h3>641.40 failed-break long</h3>
+              <p class="why">Wednesday's low and buying tail, with Dec 7's low at 641.29 (a double bottom) and Tanuki pT 642. It sits below HVL, so there are no first-touch longs: wait for a break, then two 30-minute closes back above 641.40.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>641.20–641.80</b><b>639.90</b><b>643.31 · 645.00</b><b>1.1 / 2.2</b></div>
+            </div>
+          </div>
+          <div class="setup" style="--c: var(--short)">
+            <div class="grade">B<small>SHORT</small></div>
+            <div>
+              <h3>640.38 ON-low break short</h3>
+              <p class="why">Below HVL, in negative gamma, breaks extend. The target is P1 637 (P1, Ab2 and D−, a −$9.9M strike). There is no profile reference at 637, so it stays a B. Take it only on a 5-minute close below 640.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>640.00–640.40</b><b>641.60</b><b>638.10 · 637.00</b><b>1.5 / 2.3</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel" aria-labelledby="src-h">
+    <div>
+      <h2 id="src-h">What each source says</h2>
+      <p class="sub">Read from the app's source strings (data run at 10:35 PM ET Wednesday). Nothing here was looked up separately.</p>
+    </div>
+    <p class="agree"><b>This plan has a single gamma source.</b> TanukiTrade is the only gamma source for QQQ; TLADe and XposureFlow cover only the S&amp;P. A Tanuki label stack counts as one source, and the market profile is the independent second leg. The two agree at <b>645–646.5</b> (HVL with Dec 7 VAH and Dec 8 VAL) and <b>650</b> (C1 and max pain with Dec 8 VAH).</p>
+    <div class="sources">
+      <div class="src" style="--c: var(--gamma)">
+        <h3>TanukiTrade (only gamma source)</h3>
+        <div class="asof">Wed 15:59 ET snapshot · Dec 10 expiry (1 DTE) · spot 652.60 · <span class="warn">STALE: 6.5 h old, before the overnight</span></div>
+        <dl>
+          <dt>State</dt><dd>POS_EXTENSION at 652.60 (at or above C1 650). At ON last 647, spot sits between HVL and cT, so the state is POS_TRANSITION (mixed). Below 645 it turns negative and moves extend.</dd>
+          <dt>Ladder</dt><dd>P1 637 · pT 642 · HVL 645 · cT 650 · C1 650 (in order, not broken)</dd>
+          <dt>Net GEX</dt><dd class="neg">−$5.78M, down $14.59M vs the prior close. Net DEX −$179.8M (+$451.0M).</dd>
+          <dt>Range</dt><dd>Smart range 638.10–665.82 (−14.5 / +13.2, put skew)</dd>
+          <dt>Max pain</dt><dd>650 (−0.52% from spot), on the C1 stack: a settlement magnet</dd>
+          <dt>IV</dt><dd>IV rank 61.9 · percentile 93.4 · IVX 31.6 (+1.1% over 5 days)</dd>
+          <dt>Stacks</dt><dd>650 ×6 · 627 ×4 · 637 ×3 · 648, 660, 645, 665 ×2</dd>
+          <dt>GEX</dt><dd>650 +10.87 · 637 −9.89 · 627 −4.93 · 670 +4.10 · 665 +3.23 · 640 −2.17 · 645 −1.77 · 660 +1.74 ($M)</dd>
+        </dl>
+      </div>
+      <div class="src" style="--c: var(--long)">
+        <h3>Market profile</h3>
+        <div class="asof">30-min RTH · Wed Dec 9 · file 22:35 (fresh)</div>
+        <dl>
+          <dt>Day</dt><dd>Open drive up, in value · IB 646.49–655.39 (8.9) · range extension down in J–M · neutral variation down · P shape</dd>
+          <dt>Value</dt><dd>VAH 653.8 · POC 651 · VAL 647 · overlapping higher (second higher-value day)</dd>
+          <dt>Ends</dt><dd>Buying tail 641.40–643.20 · selling tail 654.90–655.39 · M rally to close 653.84 (upper third, above value)</dd>
+          <dt>Context</dt><dd>Balance 641–655 since Dec 7 · double bottom 641.29 / 641.40 · 30-session median IB 8.95</dd>
+        </dl>
+      </div>
+      <div class="src" style="--c: var(--info)">
+        <h3>Overnight (in progress)</h3>
+        <div class="asof">ONX1 as of 22:30 ET · 13 bars</div>
+        <dl>
+          <dt>Range</dt><dd>658.23–640.38 (128% of Wednesday's range, outside it on both sides)</dd>
+          <dt>Inventory</dt><dd>Balanced · 33% of TPOs above settle (ONPCT 67) · ON POC 655.40 · mid 649.31</dd>
+          <dt>Last</dt><dd>647.00, at Wednesday's VAL (in value)</dd>
+          <dt>Note</dt><dd class="warn">Early overnight only: the high and low can still extend before 9:30</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel rules" aria-label="Rules">
+    <div>
+      <h3>Before the open</h3>
+      <ul>
+        <li>Built at 22:35 ET Wednesday. Tanuki carries the 15:59 snapshot (stale, before the overnight), and the overnight is only 13 bars in.</li>
+        <li>Note where 9:30 opens: below <b>641.40</b>, inside, or above <b>653.80</b>. From 647, it is likely to open in value, which points to rotation.</li>
+        <li>Watch the opening type. An open-drive or open-test-drive off 645–647 confirms the bull case. An open-auction around 650 means a pin.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>During the session</h3>
+      <ul>
+        <li>Fast arrival: <b>1.50+</b> in the 30 minutes before a zone means wait for a 5-minute close back inside it.</li>
+        <li>IB under <b>5.37</b> (60% of the 8.95 median): trade smaller and expect rotation around 650.</li>
+        <li>Below HVL <b>645</b>, no support longs on the first touch.</li>
+        <li>Skip the middle: <b>648.60–649.80</b> and <b>651.40–653.20</b>.</li>
+        <li>Two 30-minute closes below <b>643.31</b>: cut long size.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Volatility</h3>
+      <ul>
+        <li>IV percentile 93 and an overnight range of 128% of Wednesday's: 1.3-point stops are tight, so use half size on the first trade.</li>
+        <li>Two 30-minute closes below <b>641.40</b>: stand aside on longs.</li>
+        <li>Dec 10 is the expiry Tanuki read (1 DTE), so max pain 650 can pin into the close.</li>
+      </ul>
+    </div>
+  </section>
+
+  
+<section id="vats-plan" style="max-width:1200px;margin:24px auto;padding:16px;border:1px solid #2a3a2e;
+  border-radius:8px;background:#0a160d;color:#3dff7a;font:13px/1.5 Consolas,ui-monospace,monospace">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px">
+    <b style="font-size:15px">QQQ plan string (VATS Multi Map)</b>
+    <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('vats-plan-text').textContent)
+      .then(()=>{this.textContent='Copied'; setTimeout(()=>this.textContent='Copy',1500)})"
+      style="background:#3dff7a;color:#050c07;border:0;border-radius:4px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer">Copy</button>
+  </div>
+  <pre id="vats-plan-text" style="margin:0;white-space:pre-wrap;word-break:break-all;user-select:all">D,2026-12-10;P,SYM,QQQ;P,VAH,653.80;P,VAL,647.00;P,POC,651.00;P,PLOW,641.40;P,PIVOT,645.00;P,CHANGE,643.31;P,INVAL,641.40;P,SETTLE,653.84;P,ZG,645.00;P,NARROWIB,5.37;P,FAST,1.50;P,BIAS,1;P,ONH,658.23;P,ONL,640.38;P,ONPCT,67;P,WUNIT,M;L,TK C3 Ab3 665 / TK RNG high 665.82,665.00,2;L,TK C4 nCV 660,660.00,2;L,ON high 658.23,658.23,2;L,Dec 9 high 655.39 / selling tail / ON POC 655.40 / TK CV 655,655.39,3;L,Dec 9 VAH 653.80 / settle 653.84,653.80,2;L,Dec 9 POC 651.00,651.00,2;L,TK C1 cT Ab1 D+ COI 650 / TK max pain 650 / Dec 8 VAH 650.20,650.00,4;L,TK nPV PV 648 / Dec 8 POC 648.40,648.40,2;L,Dec 9 VAL 647.00 / ON last 647,647.00,2;L,TK C5 646 / Dec 8 VAL 646.20 / Dec 9 IB low 646.49,646.20,2;L,TK HVL P4 645 / Dec 7 VAH 645.20 (pivot),645.00,4;L,Dec 9 M-period low (change),643.31,1;L,TK pT 642 / Dec 9 buying tail 641.40-643.20,642.00,2;L,Dec 9 low 641.40 / Dec 7 low 641.29 (inval),641.40,3;L,ON low 640.38,640.38,2;L,TK P3 640,640.00,1;L,TK RNG low 638.10,638.10,1;L,TK P1 Ab2 D- 637,637.00,3;L,TK P2 nPOI POI AbOI 627,627.00,2;W,650,10.87;W,637,9.89;W,627,4.93;W,670,4.10;W,665,3.23;W,640,2.17;W,645,1.77;W,660,1.74;N,No-trade: 650 max-pain pin chop,648.60,649.80;N,No-trade: Dec 9 upper value middle,651.40,653.20;S,645 HVL hold long,L,645.10,645.70,643.90,648.40,650.00,651.00,A+,C;S,650 acceptance long,L,650.10,650.60,648.90,653.80,655.39,,A,CX;S,655 tail rejection short,S,654.90,655.40,656.60,653.00,651.00,650.00,B,CX;S,641.40 failed-break long,L,641.20,641.80,639.90,643.31,645.00,,B,A;S,640.38 ONL break short,S,640.00,640.40,641.60,638.10,637.00,,B,A;T,A,Below 641.40 Dec 9 low: bull off and below HVL 645 moves extend. Short a 640.38 ONL break toward 638.10 and 637 P1. No first-touch longs;T,B,A to B: two 30m closes back above 641.40 = failed break. Long the reclaim toward 643.31 and 645 HVL;T,C,Inside 641.40-653.80: buy 645 HVL holds toward 648.40 and the 650 pin. Sell 655 rejections. Skip 648.60-649.80 and 651.40-653.20;T,X,Above 653.80 VAH: value moving higher. Hold longs toward 655.39 and 658.23 ONH. Short only a clear rejection at 655.40;T,W,Change: two 30m closes below 643.31 Dec 9 M low = longs half size. HVL 645 lost so moves can extend;T,I,Off: two 30m closes below 641.40 Dec 9 low = bull case off. Target 640.38 ONL then 638.10 RNG low and 637 P1;T,PRE,Tanuki is the only gamma source and its 15:59 Dec 9 snapshot is stale. ON in progress 640.38-658.23 at 22:30 - recheck at the open;</pre>
+  <div style="margin-top:8px;color:#1f9e4a">VATS2 puts this in the VATS Multi Map's plan slot for QQQ. To paste it by hand, use any empty "Plan slot".</div>
+</section>
+<footer>
+    <div>Sources: the VATS Multi strings for QQQ, data run Wed Dec 9 10:35 PM ET: TK2 (TanukiTrade key levels, 15:59 snapshot, Dec 10 expiry), MP1 (30-minute RTH profiles for Dec 8 and Dec 9, plus the last 30 sessions), and ONX1 (overnight in progress as of 22:30).</div>
+    <div>Plan string: data\QQQ\incoming.txt. Grades count agreeing signals; they are not measured win rates. Educational analysis, not personalized financial advice.</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const svg = document.getElementById('ladder');
+  const NS = 'http://www.w3.org/2000/svg';
+  const TOP = 30, HI = 667, LO = 635, K = 26.5;
+  const y = p => TOP + (HI - p) * K;
+  const AX = 84, WALL_X = 92, WALL_MAX = 108, SET_X = 210, SET_W = 200, LINE_END = 416, LBL_X = 424;
+  function el(tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    svg.appendChild(e);
+    return e;
+  }
+  const defs = el('defs', {});
+  const pat = document.createElementNS(NS, 'pattern');
+  pat.setAttribute('id', 'hatch'); pat.setAttribute('width', '6'); pat.setAttribute('height', '6');
+  pat.setAttribute('patternUnits', 'userSpaceOnUse'); pat.setAttribute('patternTransform', 'rotate(45)');
+  const pl = document.createElementNS(NS, 'line');
+  pl.setAttribute('x1', '0'); pl.setAttribute('y1', '0'); pl.setAttribute('x2', '0'); pl.setAttribute('y2', '6');
+  pl.setAttribute('style', 'stroke: var(--line-strong); stroke-width: 1.5');
+  pat.appendChild(pl); defs.appendChild(pat);
+
+  for (let p = 635; p <= 667; p += 5) {
+    el('line', { x1: AX - 4, x2: AX, y1: y(p), y2: y(p), style: 'stroke: var(--line-strong)' });
+    el('text', { x: AX - 8, y: y(p) + 3.5, 'text-anchor': 'end', style: 'fill: var(--muted); font: 10px var(--mono)' }, p);
+  }
+  el('line', { x1: AX, x2: AX, y1: TOP - 10, y2: y(LO) + 6, style: 'stroke: var(--line-strong); stroke-width: 1.5' });
+  [['TANUKI GEX', WALL_X], ['SETUP ZONES', SET_X], ['LEVELS', LBL_X]].forEach(([t, x]) =>
+    el('text', { x, y: 14, style: 'fill: var(--muted); font: 600 9.5px var(--mono); letter-spacing: .08em' }, t));
+
+  [[648.6, 649.8], [651.4, 653.2]].forEach(([a, b]) => {
+    el('rect', { x: WALL_X, y: y(b), width: SET_X + SET_W - WALL_X, height: y(a) - y(b), fill: 'url(#hatch)', style: 'opacity: .55' });
+    el('text', { x: SET_X + SET_W - 4, y: y((a + b) / 2) + 3, 'text-anchor': 'end', style: 'fill: var(--muted); font: 600 9px var(--mono); letter-spacing: .08em' }, 'NO-TRADE');
+  });
+
+  const levels = [
+    [665, 'TK C3 Ab3 · RNG high 665.82', 2],
+    [660, 'TK C4 nCV', 2],
+    [658.23, 'ON high', 2],
+    [655.39, 'Wed high · tail · ON POC 655.40 · TK CV', 3],
+    [653.8, 'Wed VAH · settle 653.84', 2],
+    [651, 'Wed POC', 2],
+    [650, 'TK C1 cT Ab1 D+ COI · max pain · Dec 8 VAH', 3],
+    [648.4, 'TK nPV PV 648 · Dec 8 POC', 2],
+    [647, 'Wed VAL · ON last', 2],
+    [646.2, 'TK C5 646 · Dec 8 VAL · IB low 646.49', 2],
+    [645, 'TK HVL P4 · Dec 7 VAH 645.20', 3],
+    [642, 'TK pT · buying tail 641.40–643.20', 2],
+    [640.38, 'ON low', 2],
+    [640, 'TK P3', 1],
+    [638.1, 'TK RNG low', 1],
+    [637, 'TK P1 Ab2 D−', 3]
+  ];
+  levels.forEach(([p, name, w]) => {
+    el('line', { x1: AX, x2: LINE_END, y1: y(p), y2: y(p),
+      style: `stroke: ${w === 3 ? 'var(--fg)' : 'var(--line-strong)'}; stroke-width: ${w === 3 ? 1.4 : 1}; opacity: ${w === 3 ? .75 : w === 2 ? .7 : .45}` + (w === 1 ? '; stroke-dasharray: 2 3' : '') });
+    const t = el('text', { x: LBL_X, y: y(p) + 3.5, style: 'fill: var(--fg); font: 11px var(--body)' });
+    const a = document.createElementNS(NS, 'tspan');
+    a.setAttribute('style', `font: ${w === 3 ? 600 : 500} 11px var(--mono)`);
+    a.textContent = p.toFixed(2) + '  ';
+    const b = document.createElementNS(NS, 'tspan');
+    b.setAttribute('style', `fill: ${w === 3 ? 'var(--fg)' : 'var(--muted)'}`);
+    b.textContent = name;
+    t.appendChild(a); t.appendChild(b);
+  });
+
+  const walls = [[650, 10.87], [637, -9.89], [665, 3.23], [640, -2.17], [645, -1.77], [660, 1.74], [646, 1.35], [649, -1.15], [638, -1.14]];
+  walls.forEach(([p, w]) => el('rect', { x: WALL_X, y: y(p) - 3.5, width: WALL_MAX * Math.abs(w) / 10.87, height: 7, rx: 2, style: `fill: ${w > 0 ? 'var(--gamma)' : 'var(--short)'}; opacity: .85` }));
+
+  const setups = [
+    [654.9, 655.4, 'short', .22, 'B ▼ 655 tail rejection · stop 656.60'],
+    [650.1, 650.6, 'long', .3, 'A ▲ 650 acceptance · stop 648.90'],
+    [645.1, 645.7, 'long', .38, 'A+ ▲ 645 HVL hold · stop 643.90'],
+    [641.2, 641.8, 'long', .22, 'B ▲ 641.40 failed break · stop 639.90'],
+    [640.0, 640.4, 'short', .22, 'B ▼ 640.38 ONL break · stop 641.60']
+  ];
+  setups.forEach(([lo, hi, dir, op, label]) => {
+    const c = dir === 'long' ? 'var(--long)' : 'var(--short)';
+    el('rect', { x: SET_X, y: y(hi), width: SET_W, height: y(lo) - y(hi), rx: 2, style: `fill: ${c}; fill-opacity: ${op}; stroke: ${c}; stroke-width: 1` });
+    el('text', { x: SET_X + 6, y: y((lo + hi) / 2) + 3.5, style: `fill: ${c}; font: 600 10.5px var(--body)` }, label);
+  });
+
+  function special(p, color, dash, pill, width) {
+    el('line', { x1: AX, x2: LINE_END, y1: y(p), y2: y(p), style: `stroke: ${color}; stroke-width: ${width}` + (dash ? '; stroke-dasharray: 6 4' : '') });
+    el('rect', { x: 2, y: y(p) - 8, width: 74, height: 16, rx: 3, style: `fill: ${color}` });
+    el('text', { x: 39, y: y(p) + 3.5, 'text-anchor': 'middle', style: 'fill: var(--pill-ink); font: 600 9.5px var(--mono); letter-spacing: .03em' }, pill);
+  }
+  special(641.4, 'var(--pivot)', true, 'INVAL 641.40', 2);
+  special(643.31, 'var(--pivot)', true, 'CHG 643.31', 1.5);
+  special(645, 'var(--pivot)', false, 'PIVOT 645', 2);
+
+  const LP = 647;
+  el('line', { x1: AX, x2: LINE_END, y1: y(LP), y2: y(LP), style: 'stroke: var(--info); stroke-width: 1.2; stroke-dasharray: 1 3' });
+  el('rect', { x: 2, y: y(LP) - 8, width: 74, height: 16, rx: 3, style: 'fill: var(--info)' });
+  el('text', { x: 39, y: y(LP) + 3.5, 'text-anchor': 'middle', style: 'fill: var(--pill-ink); font: 600 9.5px var(--mono)' }, 'ON 647.00');
+  el('path', { d: `M ${AX - 1} ${y(LP) - 5} L ${AX + 7} ${y(LP)} L ${AX - 1} ${y(LP) + 5} Z`, style: 'fill: var(--info)' });
+
+  const shade = el('rect', { x: AX + 1, y: TOP - 10, width: 4, height: y(645) - TOP + 10, style: 'fill: var(--long); opacity: .55' });
+  el('rect', { x: AX + 1, y: y(645), width: 4, height: y(643.31) - y(645), style: 'fill: var(--long); opacity: .25' });
+  el('rect', { x: AX + 1, y: y(643.31), width: 4, height: y(641.4) - y(643.31), style: 'fill: var(--pivot); opacity: .45' });
+  el('rect', { x: AX + 1, y: y(641.4), width: 4, height: y(LO) - y(641.4), style: 'fill: var(--short); opacity: .45' });
+  svg.insertBefore(shade, svg.children[1]);
+})();
+</script>
+<script src="/vats-multi-playbook/menu.js" defer></script>
