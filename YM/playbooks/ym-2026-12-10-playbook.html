@@ -1,0 +1,416 @@
+<title>YM Dec 10 Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f5; --panel: #ffffff; --panel-2: #f6f8fb; --fg: #16202c; --muted: #5a6778;
+  --line: #d6dde6; --line-strong: #9aa7b6; --short: #c7362f; --long: #16834d; --gamma: #6c46d6;
+  --pivot: #b26d0c; --info: #2470b8; --pill-ink: #ffffff;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d141d; --panel: #141d29; --panel-2: #18232f; --fg: #e1e7ee; --muted: #8b99aa;
+    --line: #253243; --line-strong: #4b5b6e; --short: #f2645c; --long: #45c486; --gamma: #a98cff;
+    --pivot: #eba845; --info: #62aef5; --pill-ink: #0d141d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d141d; --panel: #141d29; --panel-2: #18232f; --fg: #e1e7ee; --muted: #8b99aa;
+  --line: #253243; --line-strong: #4b5b6e; --short: #f2645c; --long: #45c486; --gamma: #a98cff;
+  --pivot: #eba845; --info: #62aef5; --pill-ink: #0d141d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 40px;
+}
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px; }
+header { display: grid; gap: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.run { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--line-strong); color: var(--muted); justify-self: start; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 56px); line-height: .95; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h1 .dn { color: var(--short); }
+.thesis { font-size: 16px; max-width: 72ch; margin: 0; }
+.thesis b { font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.chip span { color: var(--muted); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+.chip.short b { color: var(--short); } .chip.pivot b { color: var(--pivot); } .chip.gamma b { color: var(--gamma); } .chip.long b { color: var(--long); }
+h2 { font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: .02em; margin: 0; text-transform: uppercase; }
+.sub { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
+.main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 960px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.ladder-scroll { overflow-x: auto; }
+#ladder { width: 100%; min-width: 600px; height: auto; display: block; }
+#ladder text { font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+.flow { display: grid; gap: 10px; }
+.open-node { justify-self: start; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 6px; background: var(--fg); color: var(--bg); }
+.branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .branches { grid-template-columns: minmax(0, 1fr); } }
+.br { border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 8px; padding: 10px 12px; background: var(--panel-2); display: grid; gap: 6px; align-content: start; min-width: 0; }
+.br .when { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.br .name { font-family: var(--display); font-size: 21px; font-weight: 700; line-height: 1; color: var(--c); }
+.br p { margin: 0; font-size: 13px; }
+.br .live { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.tag { display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--c); color: var(--pill-ink); letter-spacing: .04em; vertical-align: 2px; }
+.followon { border: 1px dashed var(--line-strong); border-radius: 8px; padding: 10px 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
+.followon .k { font-family: var(--display); font-weight: 700; font-size: 19px; }
+.followon p { margin: 0; font-size: 13px; }
+.setups { display: grid; gap: 8px; }
+.setup { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
+.grade { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1; color: var(--c); text-align: center; padding-top: 2px; }
+.grade small { display: block; font-family: var(--mono); font-size: 9.5px; font-weight: 600; letter-spacing: .08em; margin-top: 4px; }
+.setup h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.setup .why { margin: 2px 0 6px; font-size: 12.5px; color: var(--muted); }
+.nums { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 2px 18px; font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.nums span { color: var(--muted); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 480px) { .nums { grid-template-columns: repeat(2, auto); } }
+.agree { margin: 0; font-size: 14px; }
+.agree b { font-family: var(--mono); font-weight: 600; font-size: 13px; }
+.sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+.src { border: 1px solid var(--line); border-left: 3px solid var(--c, var(--gamma)); border-radius: 8px; padding: 10px 12px; background: var(--panel-2); display: grid; gap: 6px; align-content: start; min-width: 0; }
+.src h3 { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: .02em; }
+.src .asof { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.src dl { margin: 0; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 3px 10px; font-size: 12.5px; }
+.src dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 1px; }
+.src dd { margin: 0; font-variant-numeric: tabular-nums; }
+.src .warn { color: var(--pivot); font-weight: 600; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .rules { grid-template-columns: minmax(0, 1fr); } }
+.rules h3 { font-family: var(--display); font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 6px; }
+.rules ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13.5px; }
+.rules b { font-family: var(--mono); font-weight: 600; font-size: 12.5px; }
+footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="run">Run Wed Dec 9, 2026 · 10:26 PM ET · Tanuki data STALE (Wed 15:59 snapshot) · overnight STALE (as of 22:00)</span>
+    <div class="eyebrow">YM1! · Thu Dec 10, 2026 · from the app's strings: TanukiTrade (single gamma source) and the 30-minute RTH profile · checked against Dalton</div>
+    <h1>YM Dec 10 Playbook: <span class="dn">sell rallies below 50800</span></h1>
+    <p class="thesis">YM has been in a downtrend for about a week. Value was 51310–51450 on Dec 2 and dropped to 50380–50640 by Dec 7. Since then it has balanced: Dec 7, 8 and 9 all have overlapping value at roughly 50360–50820. Wednesday opened with an OD up inside value and ran to 51031 in A, leaving a 51000–51031 selling tail. It then rotated down, and the J period liquidated 476 points. L made a new low at 50185 (buying tail 50185–50230) and M recovered to settle at 50789. That makes a Neutral day with an 846-point range, a wide D-shaped value area (VAH 50820 · POC 50680 · VAL 50360) and a close in the upper third. The overnight has sold off from there. Inventory is short: 77% of overnight TPOs are below settle and the last print is 50521, near Tuesday's POC. Tanuki has spot in NEG, below HVL 51100. Net GEX is −$3.4M and fell another $6.0M, so moves tend to extend: breaks beat fades, and no support longs on the first touch. <b>Bearish below the 50800 pivot, where max pain, the settle and Wednesday's VAH sit together. Two 30-minute closes above 50818, Wednesday's late high, mean change is under way: cut short size. The bear case is off after two 30-minute closes above 50960, the overnight high.</b></p>
+    <div class="chips">
+      <div class="chip"><span>ON last</span><b>50521</b><span>22:00</span></div>
+      <div class="chip"><span>Settle</span><b>50789</b></div>
+      <div class="chip pivot"><span>Pivot</span><b>50800</b></div>
+      <div class="chip pivot"><span>Change</span><b>50818</b></div>
+      <div class="chip short"><span>Invalidation</span><b>50960</b></div>
+      <div class="chip gamma"><span>HVL</span><b>51100</b></div>
+      <div class="chip gamma"><span>C1</span><b>51500</b></div>
+      <div class="chip"><span>Max pain</span><b>50800</b></div>
+      <div class="chip"><span>Smart range</span><b>49968–51512</b></div>
+    </div>
+  </header>
+
+  <div class="main">
+    <section class="panel" aria-labelledby="ladder-h">
+      <div>
+        <h2 id="ladder-h">Level ladder</h2>
+        <p class="sub">To scale, 49550–51550. Thicker lines mark levels where a heavy Tanuki stack and a profile reference agree. Wall length is the square root of |net GEX|.</p>
+      </div>
+      <div class="ladder-scroll">
+        <svg id="ladder" viewBox="0 0 680 1260" role="img" aria-label="YM price ladder from 49550 to 51550 with Tanuki net GEX strikes, setup zones, no-trade zones, the 50800 pivot, the 50818 change line, the 50960 invalidation and the 50521 overnight last"></svg>
+      </div>
+      <div class="legend">
+        <span><i style="background:color-mix(in srgb, var(--short) 40%, transparent); border:1px solid var(--short)"></i>Short zone</span>
+        <span><i style="background:color-mix(in srgb, var(--long) 40%, transparent); border:1px solid var(--long)"></i>Long zone</span>
+        <span><i style="background:var(--gamma)"></i>Tanuki net GEX (positive)</span>
+        <span><i style="background:var(--short); opacity:.7"></i>Tanuki net GEX (negative)</span>
+        <span><i style="background:repeating-linear-gradient(135deg, var(--line-strong) 0 2px, transparent 2px 6px)"></i>No-trade</span>
+        <span><i style="background:var(--pivot); height:3px"></i>Pivot / change / invalidation</span>
+      </div>
+    </section>
+
+    <div style="display:grid; gap:20px; min-width:0">
+      <section class="panel" aria-labelledby="flow-h">
+        <div>
+          <h2 id="flow-h">At 9:30, where does it open?</h2>
+          <p class="sub">Scenarios update on 30-minute period closes, and the Scenario Map indicator tracks them live. The overnight read is as of 22:00 (10 bars), so refresh the inventory at the 9:35 run.</p>
+        </div>
+        <div class="flow">
+          <div class="open-node">9:30 ET open</div>
+          <div class="branches">
+            <div class="br" style="--c: var(--short)">
+              <div class="when">below 50185 (Wed low / ON low 50190)</div>
+              <div class="name">A · Below range</div>
+              <p>The buying tail fails. In negative gamma a break should extend, so short the 50170–50200 retest toward 50000 (P4 / nPV, smart range low) and 49800. Don't take any first-touch longs.</p>
+              <div class="live">live: B (50185 break), B− (failed-break long)</div>
+            </div>
+            <div class="br" style="--c: var(--info)">
+              <div class="when">50185 – 50820 (likely: about 50521)</div>
+              <div class="name">C · Inside value</div>
+              <p>The base case. Skip the 50460–50650 middle. Short a rejection at 50790–50820. Two 30-minute closes under 50360 (VAL, P3 50400) mean short the retest toward 50190.</p>
+              <div class="live">live: B (50800 rejection), A (50360 break)</div>
+            </div>
+            <div class="br" style="--c: var(--long)">
+              <div class="when">above 50820 (Wed VAH)</div>
+              <div class="name">X · Above VAH</div>
+              <p>Short covering into the 51000 tail. Skip 50850–50980. Fade the first stall at 50990–51020 (CF3 Ab1 · D− · CV), stop above HVL. If it holds above 51100 HVL, the gamma regime flips to absorbing.</p>
+              <div class="live">live: A+ (51000 tail fade)</div>
+            </div>
+          </div>
+          <div class="followon">
+            <span class="k" style="color:var(--long)">A → B</span>
+            <p>Failed break: two 30-minute closes back above 50230 (the top of Wednesday's buying tail). Buy 50200–50230 toward 50360 and 50520. <span class="tag" style="--c: var(--long)">B−</span></p>
+            <span class="k" style="color:var(--pivot)">Any → change</span>
+            <p>Two 30-minute closes above 50818, Wednesday's late M-period high: change under way. Halve short size, and no new shorts below 51000.</p>
+            <span class="k" style="color:var(--pivot)">Any → off</span>
+            <p>Two 30-minute closes above 50960, the overnight high: the bear case is off. Only the 51000 tail fade remains. Above 51100 HVL, stand aside.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="setups-h">
+        <div>
+          <h2 id="setups-h">Setups</h2>
+          <p class="sub">Graded on how well the Tanuki stack (one source) and the market profile agree. R = reward ÷ risk from the zone's middle. Every stop sits beyond its zone and at least 100 points from the middle.</p>
+        </div>
+        <div class="setups">
+          <div class="setup" style="--c: var(--short)">
+            <div class="grade">A+<small>SHORT</small></div>
+            <div>
+              <h3>51000 tail fade (scenario X)</h3>
+              <p class="why">Tanuki CF3 at 51000 (Ab1, D−, CV), with HVL/pT 51100 one row above. It lines up with Wednesday's 51000–51031 A-period selling tail and high. Negative gamma makes fades less reliable, so take only a stall with a 5-minute close back under 51000.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>50990–51020</b><b>51110</b><b>50820 · 50680 · 50520</b><b>1.8 / 3.1 / 4.6</b></div>
+            </div>
+          </div>
+          <div class="setup" style="--c: var(--short)">
+            <div class="grade">A<small>SHORT</small></div>
+            <div>
+              <h3>50360 value-low break short</h3>
+              <p class="why">Two large negative-gamma strikes, P3 50400 (−47%) and P2 50300 (−54%), sit around three VALs (Wed 50360, Mon 50380, Tue 50410). In negative gamma, losing value should extend. Enter after two 30-minute closes below 50360, on the retest.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>50340–50370</b><b>50460</b><b>50190 · 50000 · 49800</b><b>1.6 / 3.4 / 5.3</b></div>
+            </div>
+          </div>
+          <div class="setup" style="--c: var(--short)">
+            <div class="grade">B<small>SHORT</small></div>
+            <div>
+              <h3>50800 pivot rejection</h3>
+              <p class="why">The profile is strong here: Wednesday's VAH 50820, the M high 50818, Tuesday's high 50822 and the settle 50789. Tanuki is thin: max pain 50800 and P7 50750 (−24%). Short a failure to hold above it.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>50790–50820</b><b>50910</b><b>50680 · 50520 · 50400</b><b>1.2 / 2.7 / 3.9</b></div>
+            </div>
+          </div>
+          <div class="setup" style="--c: var(--short)">
+            <div class="grade">B<small>SHORT</small></div>
+            <div>
+              <h3>50185 low break short (scenario A)</h3>
+              <p class="why">Wednesday's low and buying tail, with the overnight low 50190 one row away. Nothing in Tanuki sits at this level, but P4/nPV 50000 (CF2) and the smart range low 49968 are below it. Negative gamma favors the run.</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>50170–50200</b><b>50290</b><b>50000 · 49800 · 49600</b><b>1.8 / 3.7 / 5.6</b></div>
+            </div>
+          </div>
+          <div class="setup" style="--c: var(--long)">
+            <div class="grade">B−<small>LONG</small></div>
+            <div>
+              <h3>50200 failed-break long (A → B only)</h3>
+              <p class="why">Price is below HVL, so there's no first-touch long. Take this only after a break of 50185 fails, with two 30-minute closes back above 50230. The profile is the only leg here (a repaired buying tail).</p>
+              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>50200–50230</b><b>50110</b><b>50360 · 50520 · 50680</b><b>1.4 / 2.9 / 4.4</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel" aria-labelledby="src-h">
+    <div>
+      <h2 id="src-h">What each source says</h2>
+      <p class="sub">Read from the app's source strings (data run at 10:26 PM ET Wednesday). Nothing here was looked up separately.</p>
+    </div>
+    <p class="agree"><b>This plan has a single gamma source.</b> TanukiTrade is the only gamma feed for YM, because TLADe and XposureFlow cover only the S&amp;P. A Tanuki label stack therefore counts as one source, and the market profile is the independent second leg. Where they agree: <b>51000</b> (CF3 with Wednesday's selling tail and high) and <b>50300–50400</b> (P2/P3 with three VALs and Tuesday's low tail). The strikes are mapped from DIA, so strikes within about two TPO rows count as the same level.</p>
+    <div class="sources">
+      <div class="src" style="--c: var(--gamma)">
+        <h3>TanukiTrade (only gamma source)</h3>
+        <div class="asof">Wed 15:59 ET snapshot · Dec 11 expiry (2 DTE) · spot 50779 · <span class="warn">stale: 6.5 h old, predates the overnight</span></div>
+        <dl>
+          <dt>State</dt><dd>NEG (between P1 49600 and pT 51100), polarity negative, ladder not broken, OI share 6.1%. The overnight at 50521 is still NEG</dd>
+          <dt>Ladder</dt><dd>P1 49600 · pT 51100 · HVL 51100 · cT 51200 · C1 51500</dd>
+          <dt>Net GEX</dt><dd>−$3.42M (change −$5.95M) · net DEX −$18.68M (−$14.87M)</dd>
+          <dt>Walls</dt><dd>51500 $2.01M · 50300 −$1.02M · 51200 $0.96M · 49600 −$0.94M · 50400 −$0.89M · 50000 −$0.81M</dd>
+          <dt>Stacks</dt><dd>51000 ×3 (Ab1 D− CV) · 51200 ×3 (cT C2 Ab3) · 51100, 51500, 50000 ×2</dd>
+          <dt>Range</dt><dd>Smart range 49968–51512 (−811 / +733, put skew)</dd>
+          <dt>Max pain</dt><dd>50800 (−0.06% from the snapshot spot), about 280 points above the overnight last: a pull back toward settle</dd>
+          <dt>IV</dt><dd>IV rank 42.9 · percentile 51.5 · IVX 17.98 (+0.8% in 5 days)</dd>
+          <dt>Note</dt><dd class="warn">The 52750 and 46500 OI labels are far from spot and ignored</dd>
+        </dl>
+      </div>
+      <div class="src" style="--c: var(--long)">
+        <h3>Market profile</h3>
+        <div class="asof">30-min RTH · Wed Dec 9 + ON (ONX1 as of 22:00, 10 bars · <span class="warn">stale</span>)</div>
+        <dl>
+          <dt>Day</dt><dd>Neutral (NV_DN), D-shape · range 846 · IB 50600–51031 (431) · range extension down in J–M · rotation factor −8</dd>
+          <dt>Open</dt><dd>OD up inside value; A-period selling tail 51000–51031; L-period buying tail 50185–50230</dd>
+          <dt>Value</dt><dd>VAH 50820 · POC 50680 · VAL 50360 · outside migration vs Tuesday · closed 50789 (upper third, inside value)</dd>
+          <dt>ON</dt><dd>50190–50958 · 77% below settle (short) · last 50521 in value · ON POC 50520</dd>
+          <dt>Context</dt><dd>Value overlapping since Dec 7 (balance about 50360–50820) after falling from 51400 on Dec 2–4. 30-session median IB is 336</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel rules" aria-label="Rules">
+    <div>
+      <h3>Before the open</h3>
+      <ul>
+        <li>Overnight is short and sits near Tuesday's POC (50530). If 9:30 opens there, look first at <b>50360</b> below and <b>50680–50800</b> above.</li>
+        <li>Note where 9:30 opens: below <b>50185</b>, inside, or above <b>50820</b>.</li>
+        <li>Wednesday's J-period liquidation shows the market can move 400+ points in 30 minutes. Size for it.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>During the session</h3>
+      <ul>
+        <li>Fast arrival: <b>100+ pts</b> in the 30 minutes before a zone means wait for a 5-minute close back inside it.</li>
+        <li>IB under <b>200 pts</b>: trade smaller and expect rotation.</li>
+        <li>Everything is below HVL <b>51100</b>, so no support longs on the first touch.</li>
+        <li>Skip the middle: <b>50460–50650</b> and <b>50850–50980</b>.</li>
+        <li>Two 30-minute closes above <b>50818</b>: cut short size.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Volatility</h3>
+      <ul>
+        <li>Negative gamma with net GEX falling: breaks and runs beat fades, and stops need room.</li>
+        <li>IV rank is 42.9 (mid-range). With stops of 100+ points, trade half size.</li>
+        <li>Two 30-minute closes above <b>50960</b>: stand aside on shorts below 51000.</li>
+        <li>Max pain is <b>50800</b> for the Dec 11 expiry: a late-day pull toward it is possible.</li>
+      </ul>
+    </div>
+  </section>
+
+  
+<section id="vats-plan" style="max-width:1200px;margin:24px auto;padding:16px;border:1px solid #2a3a2e;
+  border-radius:8px;background:#0a160d;color:#3dff7a;font:13px/1.5 Consolas,ui-monospace,monospace">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px">
+    <b style="font-size:15px">YM plan string (VATS Multi Map)</b>
+    <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('vats-plan-text').textContent)
+      .then(()=>{this.textContent='Copied'; setTimeout(()=>this.textContent='Copy',1500)})"
+      style="background:#3dff7a;color:#050c07;border:0;border-radius:4px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer">Copy</button>
+  </div>
+  <pre id="vats-plan-text" style="margin:0;white-space:pre-wrap;word-break:break-all;user-select:all">D,2026-12-10;P,SYM,YM;P,VAH,50820;P,VAL,50360;P,POC,50680;P,PLOW,50185;P,PIVOT,50800;P,CHANGE,50818;P,INVAL,50960;P,SETTLE,50789;P,ZG,51100;P,NARROWIB,200;P,FAST,100;P,BIAS,-1;P,ONH,50958;P,ONL,50190;P,ONPCT,77;P,WUNIT,M;L,TK C1 Ab2 (CF2) / TK smart range high 51512,51500,2;L,TK cT C2 Ab3 (CF3),51200,3;L,TK HVL pT (CF2),51100,3;L,TK Ab1 D- CV (CF3) / Wed high 51031 / A-period selling tail,51000,4;L,ON high,50958,2;L,Wed VAH 50820 / Wed late high 50818 (change) / Tue high 50822,50820,3;L,TK max pain 50800 / settle 50789 (pivot),50800,3;L,TK P7,50750,1;L,Wed POC,50680,2;L,ON POC 50520 / ON last 50521 / Tue POC 50530,50520,2;L,TK P3 50400 / Tue VAL 50410 / Mon VAL 50380,50400,3;L,Wed VAL,50360,2;L,TK P2 / Tue low tail 50306,50300,3;L,Wed low / L-period buying tail / ON low 50190,50185,3;L,TK P4 nPV (CF2) / TK smart range low 49968,50000,2;L,TK P6,49900,1;L,TK P1,49600,2;W,51500,2.01;W,50300,1.02;W,51200,0.96;W,49600,0.94;W,50400,0.89;W,50000,0.81;W,51400,0.69;W,49900,0.49;N,No-trade: inside Wed value above P3,50460,50650;N,No-trade: between VAH and 51000 tail,50850,50980;S,51000 tail fade,S,50990,51020,51110,50820,50680,50520,A+,X;S,50360 VAL break,S,50340,50370,50460,50190,50000,49800,A,CA;S,50800 pivot rejection,S,50790,50820,50910,50680,50520,50400,B,C;S,50185 low break,S,50170,50200,50290,50000,49800,49600,B,A;S,50200 failed-break long,L,50200,50230,50110,50360,50520,50680,B-,A;T,A,Below 50185 Wed low and ON low: negative gamma lets breaks run. Short the 50170-50200 retest to 50000 and 49800. No first-touch longs;T,B,Two 30m closes back above 50230 after A = failed break. Long 50200-50230 toward 50360 and 50520. Skip 50460-50650;T,C,Inside 50185-50820: skip 50460-50650. Short a 50790-50820 rejection. Two 30m closes under 50360 = short the retest to 50190;T,X,Above 50820 VAH: skip 50850-50980. Fade a stall at 50990-51020 tail and TK CF3 with stop 51110 above HVL;T,W,Two 30m closes above 50818 Wed late high: change under way. Halve short size and no new shorts below 51000;T,I,Two 30m closes above 50960 ON high: bear case off. Only the 51000 tail fade remains. Above 51100 HVL stand aside;T,PRE,ON short 77% below settle at 50521. Below HVL 51100 = negative gamma so breaks extend. Tanuki Wed 15:59 is stale and the only gamma source;</pre>
+  <div style="margin-top:8px;color:#1f9e4a">VATS2 puts this in the VATS Multi Map's plan slot for YM. To paste it by hand, use any empty "Plan slot".</div>
+</section>
+<footer>
+    <div>Sources: the app's YM strings, data run Wed Dec 9 10:26 PM ET: TK2 (TanukiTrade key levels, Wed 15:59 snapshot, Dec 11 expiry: stale), MP1 (30-minute RTH profiles Dec 8 and Dec 9 plus the last 30 sessions), ONX1 (overnight as of 22:00: stale). The plan on the chart before this run was the old Nov 27 plan.</div>
+    <div>Grades count agreeing signals; they are not measured win rates. Educational analysis, not personalized financial advice.</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const svg = document.getElementById('ladder');
+  const NS = 'http://www.w3.org/2000/svg';
+  const TOP = 30, HI = 51550, LO = 49550, K = 0.6;
+  const y = p => TOP + (HI - p) * K;
+  const AX = 84, WALL_X = 92, WALL_MAX = 108, SET_X = 210, SET_W = 200, LINE_END = 416, LBL_X = 424;
+  function el(tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    svg.appendChild(e);
+    return e;
+  }
+  const defs = el('defs', {});
+  const pat = document.createElementNS(NS, 'pattern');
+  pat.setAttribute('id', 'hatch'); pat.setAttribute('width', '6'); pat.setAttribute('height', '6');
+  pat.setAttribute('patternUnits', 'userSpaceOnUse'); pat.setAttribute('patternTransform', 'rotate(45)');
+  const pl = document.createElementNS(NS, 'line');
+  pl.setAttribute('x1', '0'); pl.setAttribute('y1', '0'); pl.setAttribute('x2', '0'); pl.setAttribute('y2', '6');
+  pl.setAttribute('style', 'stroke: var(--line-strong); stroke-width: 1.5');
+  pat.appendChild(pl); defs.appendChild(pat);
+
+  for (let p = LO; p <= HI; p += 100) {
+    el('line', { x1: AX - 4, x2: AX, y1: y(p), y2: y(p), style: 'stroke: var(--line-strong)' });
+    el('text', { x: AX - 8, y: y(p) + 3.5, 'text-anchor': 'end', style: 'fill: var(--muted); font: 10px var(--mono)' }, p);
+  }
+  el('line', { x1: AX, x2: AX, y1: TOP - 10, y2: y(LO) + 6, style: 'stroke: var(--line-strong); stroke-width: 1.5' });
+  [['TANUKI GEX', WALL_X], ['SETUP ZONES', SET_X], ['LEVELS', LBL_X]].forEach(([t, x]) =>
+    el('text', { x, y: 14, style: 'fill: var(--muted); font: 600 9.5px var(--mono); letter-spacing: .08em' }, t));
+
+  [[50850, 50980], [50460, 50650]].forEach(([a, b]) => {
+    el('rect', { x: WALL_X, y: y(b), width: SET_X + SET_W - WALL_X, height: y(a) - y(b), fill: 'url(#hatch)', style: 'opacity: .55' });
+    el('text', { x: SET_X + SET_W - 4, y: y((a + b) / 2) + 3, 'text-anchor': 'end', style: 'fill: var(--muted); font: 600 9px var(--mono); letter-spacing: .08em' }, 'NO-TRADE');
+  });
+
+  const levels = [
+    [51500, 'TK C1 · Ab2 (CF2) · smart range high 51512', 2],
+    [51200, 'TK cT · C2 · Ab3 (CF3)', 2],
+    [51100, 'TK HVL · pT (CF2)', 2],
+    [51000, 'TK Ab1 · D− · CV (CF3) · Wed high 51031 / A tail', 3],
+    [50958, 'ON high', 1],
+    [50820, 'Wed VAH · Tue high 50822 · M high 50818', 2],
+    [50750, 'TK P7', 1],
+    [50680, 'Wed POC', 2],
+    [50520, 'ON POC · Tue POC 50530', 1],
+    [50400, 'TK P3 · Tue VAL 50410 · Mon VAL 50380', 3],
+    [50360, 'Wed VAL', 2],
+    [50300, 'TK P2 · Tue low tail 50306', 3],
+    [50185, 'Wed low / buying tail · ON low 50190', 2],
+    [50000, 'TK P4 · nPV (CF2) · smart range low 49968', 2],
+    [49900, 'TK P6', 1],
+    [49600, 'TK P1', 2]
+  ];
+  levels.forEach(([p, name, w]) => {
+    el('line', { x1: AX, x2: LINE_END, y1: y(p), y2: y(p),
+      style: `stroke: ${w === 3 ? 'var(--fg)' : 'var(--line-strong)'}; stroke-width: ${w === 3 ? 1.4 : 1}; opacity: ${w === 3 ? .75 : w === 2 ? .7 : .45}` + (w === 1 ? '; stroke-dasharray: 2 3' : '') });
+    const t = el('text', { x: LBL_X, y: y(p) + 3.5, style: 'fill: var(--fg); font: 11px var(--body)' });
+    const a = document.createElementNS(NS, 'tspan');
+    a.setAttribute('style', `font: ${w === 3 ? 600 : 500} 11px var(--mono)`);
+    a.textContent = String(p) + '  ';
+    const b = document.createElementNS(NS, 'tspan');
+    b.setAttribute('style', `fill: ${w === 3 ? 'var(--fg)' : 'var(--muted)'}`);
+    b.textContent = name;
+    t.appendChild(a); t.appendChild(b);
+  });
+
+  const walls = [[51500, 2.01], [50300, -1.02], [51200, 0.96], [49600, -0.94], [50400, -0.89], [50000, -0.81], [51400, 0.69], [49900, -0.49], [50750, -0.47], [51600, 0.46], [50700, -0.45]];
+  walls.forEach(([p, w]) => el('rect', { x: WALL_X, y: y(p) - 3, width: Math.max(3, WALL_MAX * Math.sqrt(Math.abs(w) / 2.01)), height: 6, rx: 2,
+    style: `fill: ${w < 0 ? 'var(--short)' : 'var(--gamma)'}; opacity: .85` }));
+
+  const setups = [
+    [50990, 51020, 'short', .38, 'A+ ▼ 51000 tail fade · stop 51110'],
+    [50790, 50820, 'short', .26, 'B ▼ 50800 rejection · stop 50910'],
+    [50340, 50370, 'short', .3, 'A ▼ 50360 VAL break · stop 50460'],
+    [50200, 50230, 'long', .22, 'B− ▲ failed-break long · stop 50110'],
+    [50170, 50200, 'short', .26, 'B ▼ 50185 low break · stop 50290']
+  ];
+  setups.forEach(([lo, hi, dir, op, label], i) => {
+    const c = dir === 'long' ? 'var(--long)' : 'var(--short)';
+    const off = (i === 3) ? -10 : (i === 4 ? 10 : 0);
+    el('rect', { x: SET_X, y: y(hi), width: SET_W, height: y(lo) - y(hi), rx: 2, style: `fill: ${c}; fill-opacity: ${op}; stroke: ${c}; stroke-width: 1` });
+    el('text', { x: SET_X + 6, y: y((lo + hi) / 2) + 3.5 + off, style: `fill: ${c}; font: 600 10.5px var(--body)` }, label);
+  });
+
+  function special(p, color, dash, pill, width, dy) {
+    el('line', { x1: AX, x2: LINE_END, y1: y(p), y2: y(p), style: `stroke: ${color}; stroke-width: ${width}` + (dash ? '; stroke-dasharray: 6 4' : '') });
+    el('rect', { x: 2, y: y(p) - 8 + dy, width: 74, height: 16, rx: 3, style: `fill: ${color}` });
+    el('text', { x: 39, y: y(p) + 3.5 + dy, 'text-anchor': 'middle', style: 'fill: var(--pill-ink); font: 600 9.5px var(--mono); letter-spacing: .03em' }, pill);
+  }
+  special(50960, 'var(--pivot)', true, 'INVAL 50960', 2, -4);
+  special(50818, 'var(--pivot)', true, 'CHANGE 50818', 1.5, -8);
+  special(50800, 'var(--pivot)', false, 'PIVOT 50800', 2, 9);
+
+  const LP = 50521;
+  el('line', { x1: AX, x2: LINE_END, y1: y(LP), y2: y(LP), style: 'stroke: var(--info); stroke-width: 1.2; stroke-dasharray: 1 3' });
+  el('rect', { x: 2, y: y(LP) - 8, width: 74, height: 16, rx: 3, style: 'fill: var(--info)' });
+  el('text', { x: 39, y: y(LP) + 3.5, 'text-anchor': 'middle', style: 'fill: var(--pill-ink); font: 600 9.5px var(--mono)' }, 'ON 50521');
+  el('path', { d: `M ${AX - 1} ${y(LP) - 5} L ${AX + 7} ${y(LP)} L ${AX - 1} ${y(LP) + 5} Z`, style: 'fill: var(--info)' });
+
+  const shade = el('rect', { x: AX + 1, y: y(50800), width: 4, height: y(LO) - y(50800), style: 'fill: var(--short); opacity: .55' });
+  el('rect', { x: AX + 1, y: y(50818), width: 4, height: y(50800) - y(50818), style: 'fill: var(--short); opacity: .25' });
+  el('rect', { x: AX + 1, y: y(50960), width: 4, height: y(50818) - y(50960), style: 'fill: var(--pivot); opacity: .45' });
+  el('rect', { x: AX + 1, y: TOP - 10, width: 4, height: y(50960) - TOP + 10, style: 'fill: var(--long); opacity: .45' });
+  svg.insertBefore(shade, svg.children[1]);
+})();
+</script>
+<script src="/vats-multi-playbook/menu.js" defer></script>
